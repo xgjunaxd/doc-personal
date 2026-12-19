@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Iconify for Solar Icons -->
+  <!-- Honest Interface Icons: Solar Icons via Iconify -->
   <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script>
 
   <!-- Single Smooth-Scroll Engine (Lenis) + GSAP & ScrollTrigger -->
@@ -44,14 +44,14 @@
   <style>
     :root {
       /* Refined Slate, Obsidian & Ice Editorial Palette */
-      --obsidian: #0d151c;
+      --obsidian: #0b1218;
       --slate: #2b3f52;
       --steel: #5a7b94;
       --silver: #b9cedb;
-      --ice: #f3f7f9;
+      --ice: #f2f6f9;
       --surface: #ffffff;
-      --line: rgba(13, 21, 28, 0.1);
-      --line-light: rgba(243, 247, 249, 0.16);
+      --line: rgba(11, 18, 24, 0.1);
+      --line-light: rgba(242, 246, 249, 0.16);
       --wa: #16a34a;
       --wa-dark: #15803d;
 
@@ -59,14 +59,14 @@
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-serif: "Instrument Serif", Georgia, serif;
 
-      /* Motion Curves (from animation-principles) */
+      /* Motion Curves */
       --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 
       /* Elevation */
-      --shadow-sm: 0 4px 14px rgba(13, 21, 28, 0.05);
-      --shadow-md: 0 18px 44px rgba(13, 21, 28, 0.08);
-      --shadow-lg: 0 28px 64px rgba(13, 21, 28, 0.14);
+      --shadow-sm: 0 6px 18px rgba(11, 18, 24, 0.06);
+      --shadow-md: 0 20px 48px rgba(11, 18, 24, 0.09);
+      --shadow-lg: 0 30px 70px rgba(11, 18, 24, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -74,28 +74,15 @@
     body {
       font-family: var(--font-sans);
       background:
-        radial-gradient(circle at 85% 6%, rgba(185, 206, 219, 0.35), transparent 42%),
-        radial-gradient(circle at 8% 38%, rgba(90, 123, 148, 0.12), transparent 38%),
+        radial-gradient(circle at 86% 4%, rgba(185, 206, 219, 0.42), transparent 38%),
+        radial-gradient(circle at 6% 35%, rgba(90, 123, 148, 0.14), transparent 36%),
+        radial-gradient(circle at 92% 72%, rgba(43, 63, 82, 0.10), transparent 34%),
         var(--ice);
       color: var(--obsidian);
       line-height: 1.58;
       overflow-x: hidden;
-      padding-bottom: 96px;
+      padding-bottom: 100px;
       -webkit-font-smoothing: antialiased;
-    }
-
-    /* Subtle top scroll progress bar */
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2.5px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--slate), var(--steel));
-      transform-origin: left center;
-      transform: scaleX(0);
-      z-index: 100;
-      pointer-events: none;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -107,21 +94,96 @@
       outline: 2px solid var(--slate);
       outline-offset: 3px;
     }
+    /* =======================================================
+       OPENING CURTAIN (CINEMATIC INTRO)
+       ======================================================= */
+    .intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at 50% 42%, #192836 0%, var(--obsidian) 72%);
+      color: var(--ice);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      pointer-events: all;
+      will-change: transform, opacity;
+    }
+    .intro-mark {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #354c61, #0b1218);
+      border: 1px solid rgba(185, 206, 219, 0.28);
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+    }
+    .intro-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+    .intro-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--silver);
+    }
+    .intro-pulse-wrap {
+      width: min(280px, 76vw);
+      height: 44px;
+    }
+    .intro-pulse-path {
+      fill: none;
+      stroke: var(--silver);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 380;
+      stroke-dashoffset: 380;
+    }
+    .intro-curtain.is-done {
+      display: none;
+      pointer-events: none;
+    }
+
+    /* Scroll progress hairline */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--obsidian), var(--steel));
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 100;
+      pointer-events: none;
+    }
 
     .container {
       width: 100%;
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Word-split accessibility & mask helper */
+    /* Accessible word split mask */
     .word-mask {
       display: inline-block;
       overflow: hidden;
       vertical-align: bottom;
-      padding-bottom: 0.06em;
-      margin-bottom: -0.06em;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
     }
     .word-inner {
       display: inline-block;
@@ -129,73 +191,106 @@
     }
 
     /* =======================================================
-       STICKY EDITORIAL NAVBAR
+       3D TACTILE ICON VESSELS (GLASS + METALLIC DEPTH)
+       ======================================================= */
+    .icon-3d {
+      position: relative;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      transform-style: preserve-3d;
+      transition: transform 0.35s var(--ease-pop), box-shadow 0.35s var(--ease-enter);
+      flex-shrink: 0;
+    }
+    .icon-3d::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 58%);
+      pointer-events: none;
+    }
+    .icon-3d iconify-icon {
+      transform: translateZ(14px);
+      filter: drop-shadow(0 6px 8px rgba(11, 18, 24, 0.22));
+    }
+    .icon-3d--dark {
+      background: linear-gradient(145deg, #3c566e 0%, #162330 58%, #0b1218 100%);
+      color: var(--ice);
+      box-shadow:
+        0 10px 20px rgba(11, 18, 24, 0.26),
+        inset 0 2px 3px rgba(255, 255, 255, 0.32),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.55);
+    }
+    .icon-3d--glass {
+      background: linear-gradient(145deg, #ffffff 0%, #dce8f0 100%);
+      color: var(--obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 12px 24px rgba(11, 18, 24, 0.12),
+        0 3px 0 #c1d5e2,
+        inset 0 2px 4px rgba(255, 255, 255, 0.95);
+    }
+    .icon-3d--gold {
+      background: linear-gradient(145deg, #fef3c7 0%, #d97706 100%);
+      color: #451a03;
+      box-shadow:
+        0 10px 20px rgba(180, 83, 9, 0.25),
+        0 3px 0 #b45309,
+        inset 0 2px 4px rgba(255, 255, 255, 0.7);
+    }
+    .icon-3d--sm { width: 38px; height: 38px; border-radius: 12px; font-size: 1.15rem; }
+    .icon-3d--md { width: 52px; height: 52px; border-radius: 16px; font-size: 1.55rem; }
+    .icon-3d--lg { width: 62px; height: 62px; border-radius: 18px; font-size: 1.85rem; }
+
+    /* 3D Tilt Wrapper */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* =======================================================
+       STICKY NAVBAR
        ======================================================= */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(243, 247, 249, 0.72);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      background: rgba(242, 246, 249, 0.72);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
       border-bottom: 1px solid var(--line);
       transition: background 0.25s var(--ease-enter), box-shadow 0.25s var(--ease-enter);
     }
     .navbar.scrolled {
       background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 8px 28px rgba(13, 21, 28, 0.06);
+      box-shadow: 0 10px 30px rgba(11, 18, 24, 0.07);
     }
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      min-height: 72px;
+      min-height: 74px;
       padding: 10px 0;
     }
     .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .monogram {
-      width: 40px;
-      height: 40px;
-      min-width: 40px;
-      border-radius: 12px;
-      background: var(--obsidian);
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #354c61, var(--obsidian));
       color: var(--ice);
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       display: grid;
       place-items: center;
-      letter-spacing: -0.02em;
+      box-shadow: 0 8px 18px rgba(11, 18, 24, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.3);
     }
-    .brand-copy strong {
-      display: block;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-    .brand-copy span {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--slate);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--slate);
-    }
-    .nav-links a {
-      position: relative;
-      padding: 4px 0;
-      transition: color 0.2s var(--ease-enter);
-    }
+    .brand-copy strong { display: block; font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-copy span { display: block; font-size: 0.72rem; font-weight: 500; color: var(--slate); }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 0.85rem; font-weight: 500; color: var(--slate); }
+    .nav-links a { position: relative; padding: 4px 0; transition: color 0.2s var(--ease-enter); }
     .nav-links a::after {
       content: "";
       position: absolute;
@@ -211,7 +306,7 @@
     .nav-links a:hover { color: var(--obsidian); }
     .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
 
-    /* Buttons (Micro-interactions: 150ms–200ms) */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -229,11 +324,11 @@
     }
     .btn:active { transform: scale(0.96); }
     .btn-primary {
-      background: var(--obsidian);
+      background: linear-gradient(145deg, #213242 0%, var(--obsidian) 100%);
       color: var(--ice);
-      box-shadow: 0 10px 24px rgba(13, 21, 28, 0.18);
+      box-shadow: 0 10px 24px rgba(11, 18, 24, 0.2);
     }
-    .btn-primary:hover { transform: translateY(-2px); background: #192734; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(11, 18, 24, 0.26); }
     .btn-secondary {
       background: var(--surface);
       color: var(--obsidian);
@@ -242,32 +337,31 @@
     }
     .btn-secondary:hover { transform: translateY(-2px); border-color: var(--slate); }
     .btn-wa {
-      background: var(--wa);
+      background: linear-gradient(145deg, #22c55e, var(--wa-dark));
       color: #fff;
-      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.22);
+      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.24);
     }
-    .btn-wa:hover { transform: translateY(-2px); background: var(--wa-dark); }
+    .btn-wa:hover { transform: translateY(-2px); filter: brightness(1.04); }
 
     /* =======================================================
-       1. HERO — EDITORIAL COMPOSITION + PARALLAX PORTRAIT
+       1. HERO SECTION
        ======================================================= */
-    .hero-wrap { padding: 36px 0 20px; }
+    .hero-wrap { padding: 34px 0 18px; }
     .hero-card {
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 48px;
       align-items: center;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: 36px;
-      padding: 52px 48px;
+      padding: 50px 46px;
       box-shadow: var(--shadow-md);
       position: relative;
       overflow: hidden;
     }
-
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -279,7 +373,7 @@
       font-size: 0.74rem;
       font-weight: 600;
       color: var(--slate);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .pulse-dot {
       width: 7px;
@@ -293,38 +387,19 @@
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.25); opacity: 0.65; }
     }
-
     .hero-title {
       font-family: var(--font-serif);
-      font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+      font-size: clamp(2.85rem, 5.2vw, 4.45rem);
       font-weight: 400;
       line-height: 1.03;
       letter-spacing: -0.02em;
       color: var(--obsidian);
       margin-bottom: 14px;
     }
-    .hero-title em {
-      font-style: italic;
-      color: var(--slate);
-    }
-    .hero-role {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--slate);
-      margin-bottom: 14px;
-    }
-    .hero-bio {
-      font-size: 0.96rem;
-      color: var(--slate);
-      max-width: 530px;
-      margin-bottom: 22px;
-    }
-    .degree-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 26px;
-    }
+    .hero-title em { font-style: italic; color: var(--slate); }
+    .hero-role { font-size: 0.95rem; font-weight: 600; color: var(--slate); margin-bottom: 14px; }
+    .hero-bio { font-size: 0.96rem; color: var(--slate); max-width: 530px; margin-bottom: 20px; }
+    .degree-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .deg-tag {
       font-size: 0.72rem;
       font-weight: 600;
@@ -334,17 +409,12 @@
       border: 1px solid var(--line);
       color: var(--obsidian);
     }
-    .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
     .hero-mini-stats {
       display: flex;
       flex-wrap: wrap;
       gap: 30px;
-      padding-top: 20px;
+      padding-top: 18px;
       border-top: 1px solid var(--line);
     }
     .hero-mini-stats div strong {
@@ -355,78 +425,117 @@
       font-variant-numeric: tabular-nums;
       line-height: 1.1;
     }
-    .hero-mini-stats div span {
-      font-size: 0.74rem;
-      color: var(--steel);
-      font-weight: 500;
-    }
+    .hero-mini-stats div span { font-size: 0.74rem; color: var(--steel); font-weight: 500; }
 
-    /* Right column: Spacious, unobstructed portrait + live review dock */
+    /* Right column: Spacious Floating Portrait + Non-Overlapping Review Stack */
+    @keyframes floatSoft {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -8px, 0); }
+    }
     .doctor-showcase {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 24px;
       width: 100%;
+      padding: 8px 0;
     }
     .cred-float-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
       width: 100%;
-      max-width: 390px;
+      max-width: 420px;
     }
     .cred-chip {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 12px;
-      border-radius: 16px;
-      background: var(--surface);
+      padding: 11px 13px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--line);
       box-shadow: var(--shadow-sm);
+      animation: floatSoft 6s ease-in-out infinite;
     }
-    .chip-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--obsidian);
-      color: var(--ice);
-      display: grid;
-      place-items: center;
-      font-size: 1.05rem;
-    }
+    .cred-chip:nth-child(2) { animation-delay: -3s; }
+    .cred-chip:hover { animation-play-state: paused; }
     .cred-chip strong { display: block; font-size: 0.75rem; font-weight: 700; line-height: 1.2; }
     .cred-chip span { display: block; font-size: 0.67rem; color: var(--steel); }
 
-    .portrait-frame {
+    .portrait-float-wrap {
       position: relative;
       width: 100%;
-      max-width: 350px;
-      aspect-ratio: 4 / 4.45;
-      border-radius: 175px 175px 28px 28px;
+      max-width: 348px;
+      padding: 6px 0 14px;
+      display: grid;
+      place-items: center;
+    }
+    .portrait-float-wrap::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 72%;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(11, 18, 24, 0.22), transparent 72%);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+    .portrait-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 4 / 4.35;
+      border-radius: 174px 174px 28px 28px;
       overflow: hidden;
-      border: 4px solid #fff;
+      border: 5px solid #fff;
       background: var(--obsidian);
-      box-shadow: var(--shadow-lg);
+      box-shadow: 0 26px 56px rgba(11, 18, 24, 0.20);
+      animation: floatSoft 5.5s ease-in-out infinite;
+      animation-delay: -1.2s;
     }
     .portrait-frame img {
       width: 100%;
-      height: 112%;
+      height: 114%;
       object-fit: cover;
       object-position: center top;
       will-change: transform;
     }
 
+    .floating-reviews-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 420px;
+    }
     .review-dock {
       width: 100%;
-      max-width: 390px;
       padding: 16px 18px;
-      border-radius: 20px;
-      background: var(--surface);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 32px rgba(11, 18, 24, 0.09);
+      animation: floatSoft 6.5s ease-in-out infinite;
+      animation-delay: -2.4s;
+    }
+    .review-pill-mini {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.86);
       border: 1px solid var(--line);
       box-shadow: var(--shadow-sm);
+      font-size: 0.78rem;
+      color: var(--slate);
+      animation: floatSoft 7.2s ease-in-out infinite;
+      animation-delay: -4s;
     }
+    .review-pill-mini strong { color: var(--obsidian); font-weight: 700; }
     .review-dock-top {
       display: flex;
       align-items: center;
@@ -435,16 +544,13 @@
       margin-bottom: 8px;
     }
     .rev-head { display: flex; align-items: center; gap: 10px; }
-    .rev-avatar {
-      width: 32px;
-      height: 32px;
+    .rev-avatar-img {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: var(--slate);
-      color: var(--ice);
-      font-size: 0.74rem;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
+      object-fit: cover;
+      border: 2px solid var(--ice);
+      box-shadow: 0 4px 10px rgba(11, 18, 24, 0.14);
       flex-shrink: 0;
     }
     .rev-name { font-size: 0.8rem; font-weight: 700; line-height: 1.15; }
@@ -465,18 +571,18 @@
       color: var(--slate);
       line-height: 1.48;
       min-height: 40px;
-      transition: opacity 0.28s var(--ease-enter), transform 0.28s var(--ease-enter);
+      transition: opacity 0.25s var(--ease-enter), transform 0.25s var(--ease-enter);
     }
     .rev-quote.switching { opacity: 0; transform: translateY(4px); }
 
     /* =======================================================
        SHARED SECTION HEADERS
        ======================================================= */
-    section { margin-top: 84px; }
+    section { margin-top: 88px; }
     .kicker {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -494,118 +600,147 @@
     }
     .sec-head h2 {
       font-family: var(--font-serif);
-      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-size: clamp(2rem, 3.6vw, 3.05rem);
       font-weight: 400;
       letter-spacing: -0.02em;
       color: var(--obsidian);
-      line-height: 1.08;
+      line-height: 1.07;
       max-width: 680px;
     }
-    .sec-head p {
-      font-size: 0.92rem;
-      color: var(--slate);
-      max-width: 440px;
-    }
+    .sec-head p { font-size: 0.92rem; color: var(--slate); max-width: 440px; }
 
     /* =======================================================
-       2. SPECIALTIES GRID
+       2. SPECIALTIES (PHOTO HEADER + 3D GLASS ICON + TILT)
        ======================================================= */
     .organ-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
+      gap: 16px;
     }
     .organ-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 22px 18px;
+      border-radius: 26px;
+      overflow: hidden;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-      transition: transform 0.25s var(--ease-enter), border-color 0.25s var(--ease-enter), box-shadow 0.25s var(--ease-enter);
+      transition: border-color 0.25s var(--ease-enter), box-shadow 0.28s var(--ease-enter);
     }
     .organ-card:hover {
-      transform: translateY(-5px);
       border-color: var(--slate);
       box-shadow: var(--shadow-md);
     }
-    .organ-top { display: flex; justify-content: space-between; align-items: flex-start; }
-    .organ-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--ice);
-      border: 1px solid var(--line);
-      color: var(--slate);
-      display: grid;
-      place-items: center;
-      font-size: 1.5rem;
-      transition: background 0.22s var(--ease-enter), color 0.22s var(--ease-enter);
-    }
-    .organ-card:hover .organ-icon {
+    .organ-media {
+      position: relative;
+      height: 112px;
+      overflow: hidden;
       background: var(--obsidian);
-      color: var(--ice);
     }
+    .organ-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-enter);
+    }
+    .organ-card:hover .organ-media img { transform: scale(1.08); }
+    .organ-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 18, 24, 0.08) 0%, rgba(11, 18, 24, 0.45) 100%);
+    }
+    .organ-body {
+      padding: 0 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .organ-icon-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: -26px;
+      position: relative;
+      z-index: 2;
+    }
+    .organ-card:hover .icon-3d { transform: translateY(-4px) rotateY(-10deg) rotateX(8deg); }
     .arrow-pill {
       width: 30px;
       height: 30px;
       border-radius: 50%;
       background: var(--ice);
+      border: 1px solid var(--line);
       color: var(--slate);
       display: grid;
       place-items: center;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       transition: transform 0.22s var(--ease-enter), background 0.22s var(--ease-enter), color 0.22s var(--ease-enter);
     }
-    .organ-card:hover .arrow-pill {
-      background: var(--obsidian);
-      color: var(--ice);
-      transform: translate(2px, -2px);
-    }
-    .organ-card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.015em; }
-    .organ-card p { font-size: 0.79rem; color: var(--slate); line-height: 1.48; }
+    .organ-card:hover .arrow-pill { background: var(--obsidian); color: var(--ice); transform: translate(2px, -2px); }
+    .organ-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 5px; letter-spacing: -0.015em; }
+    .organ-card p { font-size: 0.78rem; color: var(--slate); line-height: 1.46; }
 
     /* =======================================================
-       3. AUTHORITY NUMBERS STRIP
+       3. AUTHORITY NUMBERS (PARALLAX SURGICAL BACKDROP + 3D ICONS)
        ======================================================= */
     .authority-band {
-      margin-top: 64px;
-      border-radius: 32px;
-      background: linear-gradient(140deg, var(--obsidian) 0%, #1c2c3a 60%, var(--slate) 100%);
-      padding: 40px 34px;
+      margin-top: 68px;
+      border-radius: 34px;
+      background: var(--obsidian);
+      padding: 44px 36px;
       color: var(--ice);
       box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .authority-bg {
+      position: absolute;
+      inset: -14% 0;
+      width: 100%;
+      height: 128%;
+      object-fit: cover;
+      opacity: 0.16;
+      filter: grayscale(40%);
+      pointer-events: none;
+      will-change: transform;
     }
     .authority-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
+      position: relative;
+      z-index: 1;
     }
     .stat-card {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(15, 25, 35, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--line-light);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       transition: background 0.24s var(--ease-enter), transform 0.24s var(--ease-enter);
     }
-    .stat-card:hover { background: rgba(255, 255, 255, 0.09); transform: translateY(-3px); }
+    .stat-card:hover { background: rgba(25, 40, 54, 0.85); transform: translateY(-4px); }
     .stat-num {
       font-family: var(--font-serif);
-      font-size: clamp(2.3rem, 3.6vw, 3.1rem);
+      font-size: clamp(2.4rem, 3.6vw, 3.2rem);
       font-weight: 400;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
       line-height: 1;
       color: #fff;
     }
-    .stat-title { font-size: 0.88rem; font-weight: 600; margin-top: 10px; color: var(--silver); }
-    .stat-sub { font-size: 0.75rem; color: rgba(243, 247, 249, 0.68); margin-top: 3px; }
+    .stat-title { font-size: 0.88rem; font-weight: 600; color: var(--silver); }
+    .stat-sub { font-size: 0.74rem; color: rgba(242, 246, 249, 0.68); }
 
     /* =======================================================
-       4. PIONEERED INNOVATIONS (ANIMATED TAB SWITCH)
+       4. PIONEERED INNOVATIONS (CLINICAL VISUAL + COMPARISON)
        ======================================================= */
     .innov-shell {
       background: var(--surface);
@@ -621,9 +756,12 @@
       margin-bottom: 22px;
     }
     .innov-tab {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       text-align: left;
-      padding: 18px 20px;
-      border-radius: 18px;
+      padding: 16px 18px;
+      border-radius: 20px;
       border: 1px solid var(--line);
       background: var(--ice);
       cursor: pointer;
@@ -635,63 +773,78 @@
       color: var(--ice);
       border-color: var(--obsidian);
     }
-    .innov-tab strong { display: block; font-size: 1rem; font-weight: 700; }
-    .innov-tab span { display: block; font-size: 0.77rem; color: var(--steel); margin-top: 3px; }
+    .innov-tab strong { display: block; font-size: 0.98rem; font-weight: 700; }
+    .innov-tab span { display: block; font-size: 0.76rem; color: var(--steel); margin-top: 2px; }
     .innov-tab.active span { color: var(--silver); }
 
     .innov-stage {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1fr 0.95fr;
       gap: 28px;
       align-items: stretch;
       background: var(--ice);
       border: 1px solid var(--line);
       border-radius: 24px;
-      padding: 28px;
+      padding: 26px;
       will-change: transform, opacity;
     }
-    .award-pill {
+    .innov-visual {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      height: 210px;
+      margin-bottom: 18px;
+      background: var(--obsidian);
+    }
+    .innov-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .innov-visual-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(11, 18, 24, 0.78);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--slate);
-      font-size: 0.73rem;
-      font-weight: 600;
-      margin-bottom: 14px;
+      gap: 6px;
     }
     .innov-stage h3 {
       font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      font-size: clamp(1.45rem, 2.3vw, 1.95rem);
       font-weight: 400;
       line-height: 1.15;
       color: var(--obsidian);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .innov-stage p { font-size: 0.91rem; color: var(--slate); margin-bottom: 20px; }
+    .innov-stage p { font-size: 0.89rem; color: var(--slate); margin-bottom: 18px; }
     .compare-box {
       border-radius: 20px;
-      background: var(--obsidian);
+      background: linear-gradient(155deg, var(--obsidian) 0%, #1a2c3c 100%);
       color: var(--ice);
-      padding: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
     .compare-row {
-      padding: 13px 14px;
+      padding: 14px 16px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--line-light);
-      font-size: 0.82rem;
+      font-size: 0.83rem;
     }
     .compare-row.highlight {
-      background: rgba(90, 123, 148, 0.28);
-      border-color: rgba(185, 206, 219, 0.45);
+      background: rgba(90, 123, 148, 0.30);
+      border-color: rgba(185, 206, 219, 0.5);
     }
     .compare-row strong {
       display: block;
@@ -703,19 +856,19 @@
     }
 
     /* =======================================================
-       5. PATIENT STORIES MARQUEE
+       5. PATIENT STORIES MARQUEE (PHOTO AVATARS)
        ======================================================= */
     .marquee-wrap {
       overflow: hidden;
       mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-      padding: 8px 0;
+      padding: 10px 0;
     }
     .marquee-track {
       display: flex;
       gap: 18px;
       width: max-content;
-      animation: scrollReviews 42s linear infinite;
+      animation: scrollReviews 40s linear infinite;
     }
     .marquee-track:hover { animation-play-state: paused; }
     @keyframes scrollReviews {
@@ -723,29 +876,67 @@
       100% { transform: translate3d(-50%, 0, 0); }
     }
     .story-card {
-      width: 340px;
+      width: 350px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 22px;
       box-shadow: var(--shadow-sm);
       flex-shrink: 0;
     }
-    .story-card p { font-size: 0.85rem; color: var(--slate); line-height: 1.52; margin-top: 10px; }
+    .story-top { display: flex; justify-content: space-between; align-items: center; }
+    .story-card p { font-size: 0.85rem; color: var(--slate); line-height: 1.54; margin-top: 12px; }
     .story-meta {
       margin-top: 16px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       padding-top: 12px;
       border-top: 1px solid var(--line);
     }
-    .story-meta strong { display: block; font-size: 0.82rem; color: var(--obsidian); }
+    .story-meta strong { display: block; font-size: 0.83rem; color: var(--obsidian); }
     .story-meta span { font-size: 0.72rem; color: var(--steel); font-weight: 500; }
 
     /* =======================================================
-       6. CREDENTIALS & PREP
+       6. CREDENTIALS + CLINICAL PRACTICE GALLERY STRIP
        ======================================================= */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .gallery-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      height: 190px;
+      background: var(--obsidian);
+      box-shadow: var(--shadow-sm);
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 115%;
+      object-fit: cover;
+      will-change: transform;
+    }
+    .gallery-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(11, 18, 24, 0.82) 100%);
+    }
+    .gallery-cap {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      z-index: 2;
+      color: #fff;
+    }
+    .gallery-cap strong { display: block; font-size: 0.86rem; font-weight: 600; }
+    .gallery-cap span { font-size: 0.72rem; color: var(--silver); }
+
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
     .panel {
       background: var(--surface);
@@ -754,17 +945,53 @@
       padding: 28px;
       box-shadow: var(--shadow-sm);
     }
-    .panel h3 {
-      font-family: var(--font-serif);
-      font-size: 1.55rem;
-      font-weight: 400;
-      color: var(--obsidian);
-      margin-bottom: 18px;
-      padding-bottom: 12px;
+    .panel-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--line);
     }
-    .timeline { display: grid; gap: 18px; }
-    .tl-item { padding-left: 16px; border-left: 2px solid var(--steel); }
+    .panel-head h3 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--obsidian);
+    }
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 20px;
+      padding-left: 20px;
+    }
+    .timeline-rail {
+      position: absolute;
+      left: 4px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--line);
+    }
+    .timeline-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--obsidian);
+      transform-origin: top center;
+      transform: scaleY(0);
+    }
+    .tl-item { position: relative; }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2.5px solid var(--obsidian);
+    }
     .tl-item strong { display: block; font-size: 0.93rem; }
     .tl-meta { font-size: 0.76rem; font-weight: 600; color: var(--steel); margin: 2px 0 4px; }
     .tl-item p { font-size: 0.84rem; color: var(--slate); }
@@ -773,12 +1000,14 @@
     .award-row {
       display: flex;
       gap: 12px;
-      align-items: flex-start;
+      align-items: center;
       padding: 12px 14px;
       border-radius: 16px;
       background: var(--ice);
       border: 1px solid var(--line);
+      transition: transform 0.2s var(--ease-enter), border-color 0.2s var(--ease-enter);
     }
+    .award-row:hover { transform: translateX(4px); border-color: var(--slate); }
     .award-yr {
       min-width: 50px;
       text-align: center;
@@ -793,78 +1022,130 @@
     .award-row div { font-size: 0.83rem; font-weight: 600; color: var(--obsidian); }
     .award-row span { display: block; font-size: 0.74rem; color: var(--slate); font-weight: 400; }
 
-    .prep-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+    /* =======================================================
+       7. PREP & WEEKLY TUMOR BOARD (WITH TEAM PHOTO)
+       ======================================================= */
+    .prep-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; }
     .report-checks { display: grid; gap: 10px; margin-top: 12px; }
     .report-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 13px 15px;
+      padding: 14px 16px;
       border-radius: 16px;
       background: var(--ice);
       border: 1px solid var(--line);
       cursor: pointer;
       font-size: 0.84rem;
       font-weight: 600;
-      transition: background 0.18s var(--ease-enter), border-color 0.18s var(--ease-enter);
+      transition: background 0.18s var(--ease-enter), border-color 0.18s var(--ease-enter), transform 0.18s var(--ease-enter);
     }
-    .report-item:has(input:checked) { background: #e6eff5; border-color: var(--slate); }
+    .report-item:hover { transform: translateX(3px); }
+    .report-item:has(input:checked) { background: #e5eff6; border-color: var(--slate); }
     .report-item input { width: 17px; height: 17px; accent-color: var(--obsidian); }
 
     .tumor-card {
       border-radius: 28px;
       background: linear-gradient(155deg, var(--obsidian) 0%, var(--slate) 100%);
       color: var(--ice);
-      padding: 32px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
       box-shadow: var(--shadow-lg);
     }
-    .tumor-card h3 { font-family: var(--font-serif); font-size: 1.9rem; font-weight: 400; line-height: 1.15; }
-    .tumor-card p { font-size: 0.88rem; color: var(--silver); }
+    .tumor-photo {
+      height: 175px;
+      overflow: hidden;
+      position: relative;
+    }
+    .tumor-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tumor-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 20%, rgba(11, 18, 24, 0.92) 100%);
+    }
+    .tumor-content {
+      padding: 24px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .tumor-card h3 { font-family: var(--font-serif); font-size: 1.85rem; font-weight: 400; line-height: 1.15; }
+    .tumor-card p { font-size: 0.87rem; color: var(--silver); }
 
     /* =======================================================
-       7. LOCATIONS & BOOKING
+       8. LOCATIONS (CLINIC PHOTOS + 3D PIN ICONS)
        ======================================================= */
-    .loc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .loc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .loc-card {
       background: var(--surface);
       border: 1.5px solid var(--line);
-      border-radius: 24px;
-      padding: 24px;
+      border-radius: 26px;
+      overflow: hidden;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.22s var(--ease-enter), border-color 0.22s var(--ease-enter), box-shadow 0.22s var(--ease-enter);
+      transition: transform 0.24s var(--ease-enter), border-color 0.24s var(--ease-enter), box-shadow 0.24s var(--ease-enter);
     }
     .loc-card.selected {
       border-color: var(--obsidian);
       box-shadow: var(--shadow-md);
-      transform: translateY(-4px);
+      transform: translateY(-5px);
     }
+    .loc-photo {
+      position: relative;
+      height: 148px;
+      overflow: hidden;
+      background: var(--obsidian);
+    }
+    .loc-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-enter);
+    }
+    .loc-card:hover .loc-photo img { transform: scale(1.06); }
     .loc-badge {
-      display: inline-block;
-      font-size: 0.69rem;
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: var(--obsidian);
+      background: rgba(11, 18, 24, 0.84);
+      backdrop-filter: blur(8px);
       color: var(--ice);
-      margin-bottom: 10px;
     }
-    .loc-card h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.02em; }
-    .loc-meta { display: grid; gap: 7px; font-size: 0.83rem; color: var(--slate); margin-top: 8px; }
+    .loc-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      flex: 1;
+    }
+    .loc-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .loc-card h3 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .loc-meta { display: grid; gap: 6px; font-size: 0.82rem; color: var(--slate); }
     .loc-meta strong { color: var(--obsidian); }
     .loc-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
 
+    /* =======================================================
+       9. BOOKING SHELL
+       ======================================================= */
     .booking-shell {
-      border-radius: 32px;
+      border-radius: 34px;
       background: linear-gradient(140deg, var(--obsidian) 0%, #1c2c3a 60%, var(--slate) 100%);
       padding: 36px;
       color: var(--ice);
@@ -876,7 +1157,7 @@
     }
     .booking-shell h2 {
       font-family: var(--font-serif);
-      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-size: clamp(1.9rem, 3vw, 2.55rem);
       font-weight: 400;
       line-height: 1.12;
     }
@@ -901,26 +1182,22 @@
     .f-group input, .f-group select {
       padding: 11px 13px;
       border-radius: 12px;
-      border: 1px solid rgba(13, 21, 28, 0.16);
+      border: 1px solid rgba(11, 18, 24, 0.16);
       background: var(--ice);
       color: var(--obsidian);
       transition: border-color 0.18s var(--ease-enter), background 0.18s var(--ease-enter);
     }
-    .f-group input:focus, .f-group select:focus {
-      background: #fff;
-      border-color: var(--obsidian);
-      outline: none;
-    }
+    .f-group input:focus, .f-group select:focus { background: #fff; border-color: var(--obsidian); outline: none; }
     .full { grid-column: 1 / -1; }
     .hp { display: none; }
     .toast { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 0.84rem; display: none; }
 
     /* Footer */
     footer {
-      margin-top: 72px;
+      margin-top: 76px;
       background: var(--obsidian);
       color: var(--silver);
-      padding: 44px 0 28px;
+      padding: 46px 0 28px;
       font-size: 0.82rem;
     }
     .footer-grid {
@@ -956,32 +1233,41 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--line);
-      box-shadow: 0 14px 32px rgba(13, 21, 28, 0.16);
+      box-shadow: 0 14px 32px rgba(11, 18, 24, 0.18);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .marquee-track, .pulse-dot { animation: none !important; }
-      .word-inner { transform: none !important; opacity: 1 !important; }
-    }
+  .marquee-track, .pulse-dot, .cred-chip, .portrait-frame, .review-dock, .review-pill-mini { animation: none !important; }
+  .word-inner, .timeline-fill { transform: none !important; opacity: 1 !important; }
+  .intro-curtain { display: none !important; }
+}
     @media (max-width: 1080px) {
       .nav-links { display: none; }
       .hero-card, .innov-stage, .two-col, .prep-grid, .booking-shell { grid-template-columns: 1fr; }
-      .organ-grid { grid-template-columns: repeat(2, 1fr); }
-      .authority-grid { grid-template-columns: repeat(2, 1fr); }
-      .loc-grid, .footer-grid { grid-template-columns: 1fr; }
+      .organ-grid, .authority-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-strip, .loc-grid, .footer-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .container { padding: 0 16px; }
-      .hero-card { padding: 28px 20px; gap: 30px; }
-      .cred-float-row { grid-template-columns: 1fr; }
-      .organ-grid, .innov-tabs, .authority-grid, .form-grid { grid-template-columns: 1fr; }
+      .hero-card { padding: 28px 20px; gap: 28px; }
+      .cred-float-row, .organ-grid, .innov-tabs, .authority-grid, .form-grid { grid-template-columns: 1fr; }
       .booking-shell { padding: 24px 18px; }
       .nav-cta { padding: 9px 14px; font-size: 0.78rem; }
     }
   </style>
 </head>
 <body>
+  <!-- Opening Curtain -->
+  <div class="intro-curtain" id="introCurtain" aria-hidden="true">
+    <div class="intro-mark">DR</div>
+    <svg class="intro-pulse-wrap" viewBox="0 0 300 44" aria-hidden="true">
+      <path class="intro-pulse-path" id="introPulsePath" d="M 4 22 L 96 22 L 112 22 L 122 8 L 136 38 L 150 6 L 162 28 L 172 22 L 296 22" />
+    </svg>
+    <div class="intro-title">Dr. Demo</div>
+    <div class="intro-sub">Robotic &amp; Minimal-Access Oncology • Bengaluru</div>
+  </div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
 
   <!-- Minimal Sticky Navbar -->
   <header class="navbar" id="navbar">
@@ -1056,18 +1342,18 @@
         <!-- Portrait Showcase -->
         <div class="doctor-showcase hero-el">
           <div class="cred-float-row">
-            <div class="cred-chip">
-              <div class="chip-icon" aria-hidden="true">
-                <iconify-icon icon="solar:cup-star-bold"></iconify-icon>
+            <div class="cred-chip tilt-card">
+              <div class="icon-3d icon-3d--gold icon-3d--sm" aria-hidden="true">
+                <iconify-icon icon="solar:cup-star-bold-duotone"></iconify-icon>
               </div>
               <div>
                 <strong>Robotic Innovation</strong>
                 <span>2022 RIA-MIND • 2023 RABIT</span>
               </div>
             </div>
-            <div class="cred-chip">
-              <div class="chip-icon" aria-hidden="true">
-                <iconify-icon icon="solar:shield-check-bold"></iconify-icon>
+            <div class="cred-chip tilt-card">
+              <div class="icon-3d icon-3d--dark icon-3d--sm" aria-hidden="true">
+                <iconify-icon icon="solar:shield-check-bold-duotone"></iconify-icon>
               </div>
               <div>
                 <strong>25+ Years Trusted</strong>
@@ -1076,47 +1362,61 @@
             </div>
           </div>
 
-          <div class="portrait-frame">
-            <img
-              id="heroPortrait"
-              src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=80"
-              alt="Dr. Demo — Senior Surgical Oncologist & Robotic Cancer Surgeon"
-              loading="eager"
-            />
+        <div class="portrait-float-wrap">
+            <div class="portrait-frame">
+              <img
+                id="heroPortrait"
+                src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=85"
+                alt="Dr. Demo — Senior Surgical Oncologist & Robotic Cancer Surgeon"
+                loading="eager"
+              />
+            </div>
           </div>
 
-          <div class="review-dock" aria-live="polite">
-            <div class="review-dock-top">
-              <div class="rev-head">
-                <div class="rev-avatar" id="cycleAvatar">M</div>
-                <div>
-                  <div class="rev-name" id="cycleName">Meera K. • Thyroid Care</div>
-                  <div class="rev-stars" aria-label="5 out of 5 stars">
-                    <iconify-icon icon="solar:star-bold"></iconify-icon>
-                    <iconify-icon icon="solar:star-bold"></iconify-icon>
-                    <iconify-icon icon="solar:star-bold"></iconify-icon>
-                    <iconify-icon icon="solar:star-bold"></iconify-icon>
-                    <iconify-icon icon="solar:star-bold"></iconify-icon>
+          <div class="floating-reviews-stack">
+            <div class="review-dock" aria-live="polite">
+              <div class="review-dock-top">
+                <div class="rev-head">
+                  <img
+                    id="cycleAvatarImg"
+                    class="rev-avatar-img"
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80"
+                    alt="Demo patient portrait"
+                  />
+                  <div>
+                    <div class="rev-name" id="cycleName">Meera K. • Thyroid Care</div>
+                    <div class="rev-stars" aria-label="5 out of 5 stars">
+                      <iconify-icon icon="solar:star-bold"></iconify-icon>
+                      <iconify-icon icon="solar:star-bold"></iconify-icon>
+                      <iconify-icon icon="solar:star-bold"></iconify-icon>
+                      <iconify-icon icon="solar:star-bold"></iconify-icon>
+                      <iconify-icon icon="solar:star-bold"></iconify-icon>
+                    </div>
                   </div>
                 </div>
+                <div class="rev-dots" id="revDots" role="tablist" aria-label="Patient review slides">
+                  <button class="rev-dot active" type="button" data-idx="0" aria-label="Review 1"></button>
+                  <button class="rev-dot" type="button" data-idx="1" aria-label="Review 2"></button>
+                  <button class="rev-dot" type="button" data-idx="2" aria-label="Review 3"></button>
+                  <button class="rev-dot" type="button" data-idx="3" aria-label="Review 4"></button>
+                </div>
               </div>
-              <div class="rev-dots" id="revDots" role="tablist" aria-label="Patient review slides">
-                <button class="rev-dot active" type="button" data-idx="0" aria-label="Review 1"></button>
-                <button class="rev-dot" type="button" data-idx="1" aria-label="Review 2"></button>
-                <button class="rev-dot" type="button" data-idx="2" aria-label="Review 3"></button>
-                <button class="rev-dot" type="button" data-idx="3" aria-label="Review 4"></button>
-              </div>
+              <p class="rev-quote" id="cycleQuote">“Scarless RABIT thyroid surgery gave me back my confidence with zero neck scar.”</p>
             </div>
-            <p class="rev-quote" id="cycleQuote">“Scarless RABIT thyroid surgery gave me back my confidence with zero neck scar.”</p>
-          </div>
+
+            <div class="review-pill-mini">
+              <span><strong>4.9 ★</strong> Verified Patient Satisfaction</span>
+              <span>10,000+ Surgeries</span>
+            </div>
+          </div> 
         </div>
       </div>
     </section>
 
-    <!-- 2. SPECIALTIES -->
+    <!-- 2. SPECIALTIES (PHOTO HEADERS + 3D ICONS + 3D TILT) -->
     <section id="specialties">
       <div class="kicker">
-        <iconify-icon icon="solar:medical-kit-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+        <iconify-icon icon="solar:medical-kit-bold-duotone" width="16" height="16" aria-hidden="true"></iconify-icon>
         Clinical Specialties
       </div>
       <div class="sec-head">
@@ -1125,58 +1425,83 @@
       </div>
 
       <div class="organ-grid stagger-group">
-        <a href="#book" class="organ-card stagger-item" data-spec="Head, Neck & Thyroid Cancer">
-          <div class="organ-top">
-            <div class="organ-icon" aria-hidden="true"><iconify-icon icon="solar:health-bold-duotone"></iconify-icon></div>
-            <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
+        <a href="#book" class="organ-card tilt-card stagger-item" data-spec="Head, Neck & Thyroid Cancer">
+          <div class="organ-media">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80" alt="Precision surgical oncology equipment" loading="lazy" />
           </div>
-          <div>
-            <h3>Thyroid &amp; Head-Neck</h3>
-            <p>Scarless RABIT thyroidectomy, parathyroid &amp; RIA-MIND neck dissection.</p>
-          </div>
-        </a>
-
-        <a href="#book" class="organ-card stagger-item" data-spec="Breast Cancer">
-          <div class="organ-top">
-            <div class="organ-icon" aria-hidden="true"><iconify-icon icon="solar:heart-pulse-bold-duotone"></iconify-icon></div>
-            <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
-          </div>
-          <div>
-            <h3>Breast Oncology</h3>
-            <p>Breast-conserving and oncoplastic surgery guided by tumor board review.</p>
+          <div class="organ-body">
+            <div class="organ-icon-row">
+              <div class="icon-3d icon-3d--glass icon-3d--md" aria-hidden="true"><iconify-icon icon="solar:health-bold-duotone"></iconify-icon></div>
+              <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
+            </div>
+            <div>
+              <h3>Thyroid &amp; Head-Neck</h3>
+              <p>Scarless RABIT thyroidectomy, parathyroid &amp; RIA-MIND neck dissection.</p>
+            </div>
           </div>
         </a>
 
-        <a href="#book" class="organ-card stagger-item" data-spec="GI (Colorectal / Stomach / Esophageal) Cancer">
-          <div class="organ-top">
-            <div class="organ-icon" aria-hidden="true"><iconify-icon icon="solar:stethoscope-bold-duotone"></iconify-icon></div>
-            <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
+        <a href="#book" class="organ-card tilt-card stagger-item" data-spec="Breast Cancer">
+          <div class="organ-media">
+            <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=600&q=80" alt="Compassionate clinical breast oncology care" loading="lazy" />
           </div>
-          <div>
-            <h3>GI &amp; Colorectal</h3>
-            <p>Robotic &amp; laparoscopic stomach, esophageal, and colorectal cancer care.</p>
-          </div>
-        </a>
-
-        <a href="#book" class="organ-card stagger-item" data-spec="Lung, Liver or Pancreatic Cancer">
-          <div class="organ-top">
-            <div class="organ-icon" aria-hidden="true"><iconify-icon icon="solar:pulse-2-bold-duotone"></iconify-icon></div>
-            <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
-          </div>
-          <div>
-            <h3>Lung, Liver &amp; Pancreas</h3>
-            <p>Complex thoracic and hepatopancreatobiliary onco-surgeries.</p>
+          <div class="organ-body">
+            <div class="organ-icon-row">
+              <div class="icon-3d icon-3d--glass icon-3d--md" aria-hidden="true"><iconify-icon icon="solar:heart-pulse-bold-duotone"></iconify-icon></div>
+              <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
+            </div>
+            <div>
+              <h3>Breast Oncology</h3>
+              <p>Breast-conserving and oncoplastic surgery guided by tumor board review.</p>
+            </div>
           </div>
         </a>
 
-        <a href="#book" class="organ-card stagger-item" data-spec="Urological / Gynecological Cancer">
-          <div class="organ-top">
-            <div class="organ-icon" aria-hidden="true"><iconify-icon icon="solar:shield-plus-bold-duotone"></iconify-icon></div>
-            <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
+        <a href="#book" class="organ-card tilt-card stagger-item" data-spec="GI (Colorectal / Stomach / Esophageal) Cancer">
+          <div class="organ-media">
+            <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80" alt="Modern robotic operating theater" loading="lazy" />
           </div>
-          <div>
-            <h3>Uro &amp; Gynae Oncology</h3>
-            <p>Minimal-access pelvic surgeries including L-VEIL endoscopic procedures.</p>
+          <div class="organ-body">
+            <div class="organ-icon-row">
+              <div class="icon-3d icon-3d--glass icon-3d--md" aria-hidden="true"><iconify-icon icon="solar:stethoscope-bold-duotone"></iconify-icon></div>
+              <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
+            </div>
+            <div>
+              <h3>GI &amp; Colorectal</h3>
+              <p>Robotic &amp; laparoscopic stomach, esophageal, and colorectal cancer care.</p>
+            </div>
+          </div>
+        </a>
+
+        <a href="#book" class="organ-card tilt-card stagger-item" data-spec="Lung, Liver or Pancreatic Cancer">
+          <div class="organ-media">
+            <img src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=600&q=80" alt="Diagnostic thoracic and hepatobiliary imaging" loading="lazy" />
+          </div>
+          <div class="organ-body">
+            <div class="organ-icon-row">
+              <div class="icon-3d icon-3d--glass icon-3d--md" aria-hidden="true"><iconify-icon icon="solar:pulse-2-bold-duotone"></iconify-icon></div>
+              <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
+            </div>
+            <div>
+              <h3>Lung, Liver &amp; Pancreas</h3>
+              <p>Complex thoracic and hepatopancreatobiliary onco-surgeries.</p>
+            </div>
+          </div>
+        </a>
+
+        <a href="#book" class="organ-card tilt-card stagger-item" data-spec="Urological / Gynecological Cancer">
+          <div class="organ-media">
+            <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80" alt="Minimal-access surgical care facility" loading="lazy" />
+          </div>
+          <div class="organ-body">
+            <div class="organ-icon-row">
+              <div class="icon-3d icon-3d--glass icon-3d--md" aria-hidden="true"><iconify-icon icon="solar:shield-plus-bold-duotone"></iconify-icon></div>
+              <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
+            </div>
+            <div>
+              <h3>Uro &amp; Gynae Oncology</h3>
+              <p>Minimal-access pelvic surgeries including L-VEIL endoscopic procedures.</p>
+            </div>
           </div>
         </a>
       </div>
@@ -1184,26 +1509,45 @@
 
     <!-- 3. AUTHORITY NUMBERS -->
     <section id="numbers" class="authority-band" aria-label="Surgical milestones">
+      <img
+        class="authority-bg parallax-img"
+        src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=1400&q=80"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      />
       <div class="authority-grid stagger-group">
         <div class="stat-card stagger-item">
+          <div class="icon-3d icon-3d--dark icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:history-bold-duotone"></iconify-icon></div>
           <div class="stat-num"><span class="count-up" data-target="25" data-suffix="+">25+</span></div>
-          <div class="stat-title">Years Surgical Experience</div>
-          <div class="stat-sub">Senior surgical oncologist in Bengaluru</div>
+          <div>
+            <div class="stat-title">Years Surgical Experience</div>
+            <div class="stat-sub">Senior surgical oncologist in Bengaluru</div>
+          </div>
         </div>
         <div class="stat-card stagger-item">
+          <div class="icon-3d icon-3d--dark icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:heart-angle-bold-duotone"></iconify-icon></div>
           <div class="stat-num"><span class="count-up" data-target="10000" data-comma="true" data-suffix="+">10,000+</span></div>
-          <div class="stat-title">Cancer Surgeries Completed</div>
-          <div class="stat-sub">Robotic, laparoscopic &amp; organ-preserving</div>
+          <div>
+            <div class="stat-title">Cancer Surgeries Completed</div>
+            <div class="stat-sub">Robotic, laparoscopic &amp; organ-preserving</div>
+          </div>
         </div>
         <div class="stat-card stagger-item">
+          <div class="icon-3d icon-3d--dark icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:book-2-bold-duotone"></iconify-icon></div>
           <div class="stat-num"><span class="count-up" data-target="25" data-suffix="+">25+</span></div>
-          <div class="stat-title">Peer-Reviewed Publications</div>
-          <div class="stat-sub">Section Editor, Surgical Oncology Textbook</div>
+          <div>
+            <div class="stat-title">Peer-Reviewed Publications</div>
+            <div class="stat-sub">Section Editor, Surgical Oncology Textbook</div>
+          </div>
         </div>
         <div class="stat-card stagger-item">
+          <div class="icon-3d icon-3d--dark icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:users-group-two-rounded-bold-duotone"></iconify-icon></div>
           <div class="stat-num"><span class="count-up" data-target="2018" data-suffix="">2018</span></div>
-          <div class="stat-title">Weekly Tumor Board Since</div>
-          <div class="stat-sub">Multidisciplinary case reviews</div>
+          <div>
+            <div class="stat-title">Weekly Tumor Board Since</div>
+            <div class="stat-sub">Multidisciplinary case reviews</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1211,7 +1555,7 @@
     <!-- 4. PIONEERED INNOVATIONS -->
     <section id="innovations">
       <div class="kicker">
-        <iconify-icon icon="solar:cpu-bolt-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+        <iconify-icon icon="solar:cpu-bolt-bold-duotone" width="16" height="16" aria-hidden="true"></iconify-icon>
         Pioneered by Dr. Demo
       </div>
       <div class="sec-head">
@@ -1222,71 +1566,107 @@
       <div class="innov-shell anim-up">
         <div class="innov-tabs" role="tablist">
           <button class="innov-tab active" type="button" data-tech="rabit">
-            <strong>RABIT</strong>
-            <span>Scarless Neck Thyroid Surgery</span>
+            <div class="icon-3d icon-3d--glass icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:star-ring-bold-duotone"></iconify-icon></div>
+            <div>
+              <strong>RABIT</strong>
+              <span>Scarless Neck Thyroid Surgery</span>
+            </div>
           </button>
           <button class="innov-tab" type="button" data-tech="riamind">
-            <strong>RIA-MIND</strong>
-            <span>Minimally Invasive Neck Dissection</span>
+            <div class="icon-3d icon-3d--glass icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:target-bold-duotone"></iconify-icon></div>
+            <div>
+              <strong>RIA-MIND</strong>
+              <span>Minimally Invasive Neck Dissection</span>
+            </div>
           </button>
           <button class="innov-tab" type="button" data-tech="lveil">
-            <strong>L-VEIL</strong>
-            <span>Video Endoscopic Inguinal Surgery</span>
+            <div class="icon-3d icon-3d--glass icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:videocamera-record-bold-duotone"></iconify-icon></div>
+            <div>
+              <strong>L-VEIL</strong>
+              <span>Video Endoscopic Inguinal Surgery</span>
+            </div>
           </button>
         </div>
         <div id="innovStage" class="innov-stage"></div>
       </div>
     </section>
 
-    <!-- 5. PATIENT STORIES -->
+    <!-- 5. PATIENT STORIES (PHOTO AVATARS + 3D QUOTE ICON) -->
     <section id="stories">
       <div class="kicker">
-        <iconify-icon icon="solar:chat-line-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+        <iconify-icon icon="solar:chat-line-bold-duotone" width="16" height="16" aria-hidden="true"></iconify-icon>
         Patient &amp; Family Gratitude
       </div>
       <div class="sec-head">
         <h2 class="split-text">Stories of Recovery &amp; Reassurance</h2>
-        <p class="anim-up">Demo patient feedback layout (replace with verified Google / Practo reviews before publishing).</p>
+        <p class="anim-up">Demo patient feedback layout (replace with verified Google / Practo reviews &amp; consented photos before publishing).</p>
       </div>
 
       <div class="marquee-wrap anim-up">
         <div class="marquee-track" id="marqueeTrack">
           <article class="story-card">
-            <div class="rev-stars" aria-label="5 out of 5 stars">
-              <iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon>
+            <div class="story-top">
+              <div class="rev-stars" aria-label="5 out of 5 stars">
+                <iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon>
+              </div>
+              <div class="icon-3d icon-3d--glass icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:chat-square-like-bold-duotone"></iconify-icon></div>
             </div>
             <p>“After my thyroid diagnosis I was terrified of a neck scar. Dr. Demo's RABIT robotic procedure left no visible mark on my neck and recovery was smooth.”</p>
-            <div class="story-meta"><div class="rev-avatar">M</div><div><strong>Meera K.</strong><span>Thyroid Surgery • Jayanagar</span></div></div>
+            <div class="story-meta">
+              <img class="rev-avatar-img" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt="Demo portrait of Meera K." loading="lazy" />
+              <div><strong>Meera K.</strong><span>Thyroid Surgery • Jayanagar</span></div>
+            </div>
           </article>
+
           <article class="story-card">
-            <div class="rev-stars" aria-label="5 out of 5 stars">
-              <iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon>
+            <div class="story-top">
+              <div class="rev-stars" aria-label="5 out of 5 stars">
+                <iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon>
+              </div>
+              <div class="icon-3d icon-3d--glass icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:chat-square-like-bold-duotone"></iconify-icon></div>
             </div>
             <p>“We visited Demo Specialty Clinic for a second opinion for my father's GI cancer. The tumor board review gave us a clear, step-by-step roadmap.”</p>
-            <div class="story-meta"><div class="rev-avatar">R</div><div><strong>Rajesh S.</strong><span>Second Opinion • Bengaluru</span></div></div>
+            <div class="story-meta">
+              <img class="rev-avatar-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Demo portrait of Rajesh S." loading="lazy" />
+              <div><strong>Rajesh S.</strong><span>Second Opinion • Bengaluru</span></div>
+            </div>
           </article>
+
           <article class="story-card">
-            <div class="rev-stars" aria-label="5 out of 5 stars">
-              <iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon>
+            <div class="story-top">
+              <div class="rev-stars" aria-label="5 out of 5 stars">
+                <iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon>
+              </div>
+              <div class="icon-3d icon-3d--glass icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:chat-square-like-bold-duotone"></iconify-icon></div>
             </div>
             <p>“Calm, empathetic, and deeply experienced. Dr. Demo personally walked our family through the biopsy and minimally invasive options.”</p>
-            <div class="story-meta"><div class="rev-avatar">A</div><div><strong>Anitha N.</strong><span>Breast Oncology • City Care</span></div></div>
+            <div class="story-meta">
+              <img class="rev-avatar-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80" alt="Demo portrait of Anitha N." loading="lazy" />
+              <div><strong>Anitha N.</strong><span>Breast Oncology • City Care</span></div>
+            </div>
           </article>
+
           <article class="story-card">
-            <div class="rev-stars" aria-label="5 out of 5 stars">
-              <iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon>
+            <div class="story-top">
+              <div class="rev-stars" aria-label="5 out of 5 stars">
+                <iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon>
+              </div>
+              <div class="icon-3d icon-3d--glass icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:chat-square-like-bold-duotone"></iconify-icon></div>
             </div>
             <p>“Having robotic surgery meant far less pain and a much faster return home. Grateful to Dr. Demo and the coordinator team.”</p>
-            <div class="story-meta"><div class="rev-avatar">V</div><div><strong>Vikram D.</strong><span>Robotic Onco-Surgery • Bengaluru</span></div></div>
+            <div class="story-meta">
+              <img class="rev-avatar-img" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="Demo portrait of Vikram D." loading="lazy" />
+              <div><strong>Vikram D.</strong><span>Robotic Onco-Surgery • Bengaluru</span></div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 6. LEADERSHIP & AWARDS -->
+    <!-- 6. LEADERSHIP, CLINICAL GALLERY & AWARDS -->
     <section id="credentials">
       <div class="kicker">
-        <iconify-icon icon="solar:diploma-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+        <iconify-icon icon="solar:diploma-bold-duotone" width="16" height="16" aria-hidden="true"></iconify-icon>
         Executive Medical Profile
       </div>
       <div class="sec-head">
@@ -1294,10 +1674,39 @@
         <p class="anim-up">Over 25 years of surgical leadership, academic teaching, and cancer foundation service.</p>
       </div>
 
+      <!-- Clinical Visual Strip -->
+      <div class="gallery-strip stagger-group">
+        <figure class="gallery-card stagger-item">
+          <img class="parallax-img" src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80" alt="Robotic surgical oncology suite" loading="lazy" />
+          <figcaption class="gallery-cap">
+            <strong>Robotic Oncology Theater</strong>
+            <span>3D magnified precision &amp; minimal-access instrumentation</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card stagger-item">
+          <img class="parallax-img" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" alt="Multidisciplinary scan review and consultation" loading="lazy" />
+          <figcaption class="gallery-cap">
+            <strong>Evidence-Based Consultations</strong>
+            <span>Unhurried biopsy, PET-CT &amp; treatment roadmap reviews</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card stagger-item">
+          <img class="parallax-img" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80" alt="Tertiary hospital oncology center" loading="lazy" />
+          <figcaption class="gallery-cap">
+            <strong>Bengaluru Tertiary Centers</strong>
+            <span>Coordinated surgical care across Jayanagar &amp; City Care</span>
+          </figcaption>
+        </figure>
+      </div>
+
       <div class="two-col stagger-group">
         <div class="panel stagger-item">
-          <h3>Leadership &amp; Clinical Roles</h3>
-          <div class="timeline">
+          <div class="panel-head">
+            <div class="icon-3d icon-3d--dark icon-3d--md" aria-hidden="true"><iconify-icon icon="solar:case-minimalistic-bold-duotone"></iconify-icon></div>
+            <h3>Leadership &amp; Clinical Roles</h3>
+          </div>
+          <div class="timeline" id="careerTimeline">
+            <div class="timeline-rail" aria-hidden="true"><div class="timeline-fill" id="timelineFill"></div></div>
             <div class="tl-item">
               <strong>City Care Hospitals, Bengaluru</strong>
               <div class="tl-meta">Chairman – Oncology Services &amp; Executive Director – Surgical Oncology &amp; Robotic Surgery</div>
@@ -1322,7 +1731,10 @@
         </div>
 
         <div class="panel stagger-item">
-          <h3>Awards &amp; Professional Bodies</h3>
+          <div class="panel-head">
+            <div class="icon-3d icon-3d--gold icon-3d--md" aria-hidden="true"><iconify-icon icon="solar:medal-ribbons-star-bold-duotone"></iconify-icon></div>
+            <h3>Awards &amp; Professional Bodies</h3>
+          </div>
           <div class="awards-list">
             <div class="award-row"><div class="award-yr">2024</div><div>Endowment Oration Award<span>Surgical oncology leadership honor</span></div></div>
             <div class="award-row"><div class="award-yr">2023</div><div>Millennium Gold Medal Award<span>Surgical Society of Bangalore</span></div></div>
@@ -1338,10 +1750,10 @@
       </div>
     </section>
 
-    <!-- 7. PREP & TUMOR BOARD -->
+    <!-- 7. PREP & WEEKLY TUMOR BOARD -->
     <section id="prep">
       <div class="kicker">
-        <iconify-icon icon="solar:document-medicine-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+        <iconify-icon icon="solar:document-medicine-bold-duotone" width="16" height="16" aria-hidden="true"></iconify-icon>
         Consultation Prep Assistant
       </div>
       <div class="sec-head">
@@ -1351,7 +1763,10 @@
 
       <div class="prep-grid stagger-group">
         <div class="panel stagger-item">
-          <h3>Interactive Reports Checklist</h3>
+          <div class="panel-head">
+            <div class="icon-3d icon-3d--glass icon-3d--md" aria-hidden="true"><iconify-icon icon="solar:checklist-minimalistic-bold-duotone"></iconify-icon></div>
+            <h3>Interactive Reports Checklist</h3>
+          </div>
           <div class="report-checks" id="reportChecklist">
             <label class="report-item"><input type="checkbox" value="Biopsy / Histopathology (HPE) Report" checked /> Biopsy / Histopathology (HPE) &amp; IHC Reports</label>
             <label class="report-item"><input type="checkbox" value="CT / MRI / PET-CT Scans & Films" checked /> CT / MRI / PET-CT Scans (Reports + Films/CD)</label>
@@ -1361,26 +1776,31 @@
         </div>
 
         <div class="tumor-card stagger-item">
-          <div>
-            <div class="kicker" style="color:var(--silver);">Weekly Multidisciplinary Tumor Board</div>
-            <h3>Collective Oncology Expertise Since 2018</h3>
-            <p style="margin-top:10px;">
-              Dr. Demo leads a weekly tumor board connecting surgical, medical, and radiation oncologists,
-              radiologists, and pathologists so complex cases receive balanced, evidence-backed plans.
-            </p>
+          <div class="tumor-photo">
+            <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=900&q=80" alt="Multidisciplinary oncology specialists reviewing clinical plans" loading="lazy" />
           </div>
-          <a href="#book" class="btn btn-secondary" style="align-self:flex-start;" onclick="document.getElementById('visitType').value='Second Opinion'">
-            Request Second Opinion
-            <iconify-icon icon="solar:arrow-right-linear" width="16" height="16" aria-hidden="true"></iconify-icon>
-          </a>
+          <div class="tumor-content">
+            <div>
+              <div class="kicker" style="color:var(--silver);">Weekly Multidisciplinary Tumor Board</div>
+              <h3>Collective Oncology Expertise Since 2018</h3>
+              <p style="margin-top:10px;">
+                Dr. Demo leads a weekly tumor board connecting surgical, medical, and radiation oncologists,
+                radiologists, and pathologists so complex cases receive balanced, evidence-backed plans.
+              </p>
+            </div>
+            <a href="#book" class="btn btn-secondary" style="align-self:flex-start;" onclick="document.getElementById('visitType').value='Second Opinion'">
+              Request Second Opinion
+              <iconify-icon icon="solar:arrow-right-linear" width="16" height="16" aria-hidden="true"></iconify-icon>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. LOCATIONS -->
+    <!-- 8. LOCATIONS (WITH REAL FACILITY PHOTOGRAPHY + 3D PIN ICONS) -->
     <section id="locations">
       <div class="kicker">
-        <iconify-icon icon="solar:map-point-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+        <iconify-icon icon="solar:map-point-bold-duotone" width="16" height="16" aria-hidden="true"></iconify-icon>
         Bengaluru Consultation Centers
       </div>
       <div class="sec-head">
@@ -1389,54 +1809,78 @@
       </div>
 
       <div class="loc-grid stagger-group">
-        <article class="loc-card stagger-item selected" data-loc="clinic">
-          <div>
+        <article class="loc-card tilt-card stagger-item selected" data-loc="clinic">
+          <div class="loc-photo">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=80" alt="Specialty outpatient clinic interior" loading="lazy" />
             <span class="loc-badge">Primary Clinic • Jayanagar</span>
-            <h3>Demo Specialty Clinic, Jayanagar</h3>
-            <div class="loc-meta">
-              <div><strong>Address:</strong> 42nd Cross, 3rd Main Rd, 8th Block, Jayanagar, Bengaluru 560070</div>
-              <div><strong>Timings:</strong> Mon–Fri: 4:30 PM – 6:30 PM • Sat: 3:00 PM – 5:00 PM</div>
-              <div><strong>Phone:</strong> +91 98000 00001 • <strong>Fee:</strong> ~₹1,500 – ₹2,000</div>
-            </div>
           </div>
-          <div class="loc-actions">
-            <button type="button" class="btn btn-primary" style="padding:9px 15px;font-size:0.8rem;" onclick="selectLocation('clinic', true)">Book Here</button>
-            <a href="tel:+919800000001" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Call</a>
-            <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Jayanagar+8th+Block+Bengaluru" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Map</a>
+          <div class="loc-body">
+            <div>
+              <div class="loc-head">
+                <div class="icon-3d icon-3d--dark icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:buildings-2-bold-duotone"></iconify-icon></div>
+                <h3>Demo Specialty Clinic, Jayanagar</h3>
+              </div>
+              <div class="loc-meta">
+                <div><strong>Address:</strong> 42nd Cross, 3rd Main Rd, 8th Block, Jayanagar, Bengaluru 560070</div>
+                <div><strong>Timings:</strong> Mon–Fri: 4:30 PM – 6:30 PM • Sat: 3:00 PM – 5:00 PM</div>
+                <div><strong>Phone:</strong> +91 98000 00001 • <strong>Fee:</strong> ~₹1,500 – ₹2,000</div>
+              </div>
+            </div>
+            <div class="loc-actions">
+              <button type="button" class="btn btn-primary" style="padding:9px 15px;font-size:0.8rem;" onclick="selectLocation('clinic', true)">Book Here</button>
+              <a href="tel:+919800000001" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Call</a>
+              <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Jayanagar+8th+Block+Bengaluru" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Map</a>
+            </div>
           </div>
         </article>
 
-        <article class="loc-card stagger-item" data-loc="hosp-e">
-          <div>
+        <article class="loc-card tilt-card stagger-item" data-loc="hosp-e">
+          <div class="loc-photo">
+            <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=700&q=80" alt="City Care Hospital Mahadevapura exterior" loading="lazy" />
             <span class="loc-badge">Hospital OPD • Outer Ring Road</span>
-            <h3>City Care Hospital, Mahadevapura</h3>
-            <div class="loc-meta">
-              <div><strong>Address:</strong> Outer Ring Road, Doddanekkundi, Mahadevapura, Bengaluru 560037</div>
-              <div><strong>Timings:</strong> Tue, Thu &amp; Sat: 9:30 AM – 11:30 AM</div>
-              <div><strong>Phone:</strong> +91 98000 00002 • <strong>Fee:</strong> ~₹2,000</div>
-            </div>
           </div>
-          <div class="loc-actions">
-            <button type="button" class="btn btn-primary" style="padding:9px 15px;font-size:0.8rem;" onclick="selectLocation('hosp-e', true)">Book Here</button>
-            <a href="tel:+919800000002" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Call</a>
-            <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Mahadevapura+Outer+Ring+Road+Bengaluru" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Map</a>
+          <div class="loc-body">
+            <div>
+              <div class="loc-head">
+                <div class="icon-3d icon-3d--glass icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:hospital-bold-duotone"></iconify-icon></div>
+                <h3>City Care Hospital, Mahadevapura</h3>
+              </div>
+              <div class="loc-meta">
+                <div><strong>Address:</strong> Outer Ring Road, Doddanekkundi, Mahadevapura, Bengaluru 560037</div>
+                <div><strong>Timings:</strong> Tue, Thu &amp; Sat: 9:30 AM – 11:30 AM</div>
+                <div><strong>Phone:</strong> +91 98000 00002 • <strong>Fee:</strong> ~₹2,000</div>
+              </div>
+            </div>
+            <div class="loc-actions">
+              <button type="button" class="btn btn-primary" style="padding:9px 15px;font-size:0.8rem;" onclick="selectLocation('hosp-e', true)">Book Here</button>
+              <a href="tel:+919800000002" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Call</a>
+              <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Mahadevapura+Outer+Ring+Road+Bengaluru" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Map</a>
+            </div>
           </div>
         </article>
 
-        <article class="loc-card stagger-item" data-loc="hosp-s">
-          <div>
+        <article class="loc-card tilt-card stagger-item" data-loc="hosp-s">
+          <div class="loc-photo">
+            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=700&q=80" alt="City Care Hospital Electronic City campus" loading="lazy" />
             <span class="loc-badge">Hospital OPD • Electronic City</span>
-            <h3>City Care Hospital, Electronic City</h3>
-            <div class="loc-meta">
-              <div><strong>Address:</strong> Electronic City, Bengaluru, Karnataka</div>
-              <div><strong>Timings:</strong> By prior appointment</div>
-              <div><strong>Phone:</strong> +91 98000 00001 • <strong>Fee:</strong> Confirm on call</div>
-            </div>
           </div>
-          <div class="loc-actions">
-            <button type="button" class="btn btn-primary" style="padding:9px 15px;font-size:0.8rem;" onclick="selectLocation('hosp-s', true)">Book Here</button>
-            <a href="tel:+919800000001" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Call</a>
-            <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Electronic+City+Bengaluru" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Map</a>
+          <div class="loc-body">
+            <div>
+              <div class="loc-head">
+                <div class="icon-3d icon-3d--glass icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:map-point-hospital-bold-duotone"></iconify-icon></div>
+                <h3>City Care Hospital, Electronic City</h3>
+              </div>
+              <div class="loc-meta">
+                <div><strong>Address:</strong> Electronic City, Bengaluru, Karnataka</div>
+                <div><strong>Timings:</strong> By prior appointment</div>
+                <div><strong>Phone:</strong> +91 98000 00001 • <strong>Fee:</strong> Confirm on call</div>
+              </div>
+            </div>
+            <div class="loc-actions">
+              <button type="button" class="btn btn-primary" style="padding:9px 15px;font-size:0.8rem;" onclick="selectLocation('hosp-s', true)">Book Here</button>
+              <a href="tel:+919800000001" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Call</a>
+              <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Electronic+City+Bengaluru" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Map</a>
+            </div>
           </div>
         </article>
       </div>
@@ -1468,7 +1912,10 @@
         </div>
 
         <div class="form-card">
-          <h3 style="font-family:var(--font-serif);font-size:1.55rem;font-weight:400;color:var(--obsidian);">Patient Intake Form</h3>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="icon-3d icon-3d--dark icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:calendar-add-bold-duotone"></iconify-icon></div>
+            <h3 style="font-family:var(--font-serif);font-size:1.6rem;font-weight:400;color:var(--obsidian);">Patient Intake Form</h3>
+          </div>
           <form id="consultForm" class="form-grid" novalidate>
             <input class="hp" type="text" id="hpField" tabindex="-1" autocomplete="off" />
 
@@ -1567,7 +2014,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 Dr. Demo — Solo Specialist Portfolio Demo</span>
-        <span>Demo template only. Replace Dr. Demo, phone numbers, portrait, and sample reviews with verified client details before publishing.</span>
+        <span>Demo template only. Photography sourced via Unsplash for demonstration; replace all names, numbers, portraits, and reviews with verified client assets before publishing.</span>
       </div>
     </div>
   </footer>
@@ -1617,6 +2064,8 @@
 
     const INNOVATIONS = {
       rabit: {
+        img: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=900&q=80",
+        imgAlt: "Robotic surgical suite for scarless RABIT thyroidectomy",
         badgeIcon: "solar:cup-star-bold",
         badge: "Robotic Innovation Award (2023)",
         title: "RABIT — Robotic-Assisted Breast-Axillo Insufflation Thyroidectomy",
@@ -1626,6 +2075,8 @@
         recovery: "Preserves voice & cosmesis with faster return to routine life.",
       },
       riamind: {
+        img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80",
+        imgAlt: "High-precision surgical optics for RIA-MIND neck dissection",
         badgeIcon: "solar:cup-star-bold",
         badge: "Robotic Innovation Award (2022)",
         title: "RIA-MIND — Robotic Infraclavicular Approach for Minimally Invasive Neck Dissection",
@@ -1635,6 +2086,8 @@
         recovery: "Less tissue trauma and smoother post-operative healing.",
       },
       lveil: {
+        img: "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=900&q=80",
+        imgAlt: "Video endoscopic oncology setup for L-VEIL procedures",
         badgeIcon: "solar:cpu-bolt-bold",
         badge: "Minimal-Access Surgical Oncology Innovation",
         title: "L-VEIL — Lateral Video Endoscopic Inguinal Lymphadenectomy",
@@ -1646,10 +2099,26 @@
     };
 
     const HERO_REVIEWS = [
-      { init: "M", name: "Meera K. • Thyroid Care", quote: "“Scarless RABIT thyroid surgery gave me back my confidence with zero neck scar.”" },
-      { init: "R", name: "Rajesh S. • Second Opinion", quote: "“Dr. Demo explained every scan calmly and gave our family complete clarity.”" },
-      { init: "A", name: "Anitha N. • Breast Care", quote: "“Compassionate, unhurried, and organ-preserving approach. Deeply grateful.”" },
-      { init: "V", name: "Vikram D. • Robotic Surgery", quote: "“Minimal pain and quick recovery after robotic GI surgery at City Care.”" },
+      {
+        img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80",
+        name: "Meera K. • Thyroid Care",
+        quote: "“Scarless RABIT thyroid surgery gave me back my confidence with zero neck scar.”",
+      },
+      {
+        img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80",
+        name: "Rajesh S. • Second Opinion",
+        quote: "“Dr. Demo explained every scan calmly and gave our family complete clarity.”",
+      },
+      {
+        img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80",
+        name: "Anitha N. • Breast Care",
+        quote: "“Compassionate, unhurried, and organ-preserving approach. Deeply grateful.”",
+      },
+      {
+        img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
+        name: "Vikram D. • Robotic Surgery",
+        quote: "“Minimal pain and quick recovery after robotic GI surgery at City Care.”",
+      },
     ];
     let revIdx = 0;
 
@@ -1659,7 +2128,7 @@
       qEl.classList.add("switching");
       document.querySelectorAll(".rev-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
       setTimeout(() => {
-        document.getElementById("cycleAvatar").textContent = HERO_REVIEWS[idx].init;
+        document.getElementById("cycleAvatarImg").src = HERO_REVIEWS[idx].img;
         document.getElementById("cycleName").textContent = HERO_REVIEWS[idx].name;
         qEl.textContent = HERO_REVIEWS[idx].quote;
         qEl.classList.remove("switching");
@@ -1687,9 +2156,12 @@
       const updateDOM = () => {
         stage.innerHTML = `
           <div>
-            <div class="award-pill">
-              <iconify-icon icon="${item.badgeIcon}" width="15" height="15" aria-hidden="true"></iconify-icon>
-              <span>${item.badge}</span>
+            <div class="innov-visual">
+              <img src="${item.img}" alt="${item.imgAlt}" loading="lazy" />
+              <div class="innov-visual-tag">
+                <iconify-icon icon="${item.badgeIcon}" width="14" height="14" aria-hidden="true"></iconify-icon>
+                <span>${item.badge}</span>
+              </div>
             </div>
             <h3>${item.title}</h3>
             <p>${item.desc}</p>
@@ -1699,7 +2171,10 @@
             </a>
           </div>
           <div class="compare-box">
-            <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--silver);font-weight:700;">Approach Comparison</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--silver);font-weight:700;">Approach Comparison</span>
+              <div class="icon-3d icon-3d--dark icon-3d--sm" aria-hidden="true"><iconify-icon icon="solar:layers-minimalistic-bold-duotone"></iconify-icon></div>
+            </div>
             <div class="compare-row">
               <strong>Traditional Open Surgery</strong>
               ${item.traditional}
@@ -1708,8 +2183,8 @@
               <strong>Dr. Demo's ${key.toUpperCase()} Approach</strong>
               ${item.pioneered}
             </div>
-            <div style="font-size:0.78rem;color:var(--silver);display:flex;align-items:center;gap:6px;">
-              <iconify-icon icon="solar:check-circle-bold" width="15" height="15" aria-hidden="true"></iconify-icon>
+            <div style="font-size:0.79rem;color:var(--silver);display:flex;align-items:center;gap:7px;">
+              <iconify-icon icon="solar:check-circle-bold" width="16" height="16" aria-hidden="true"></iconify-icon>
               <span>Patient Advantage: ${item.recovery}</span>
             </div>
           </div>
@@ -1724,7 +2199,7 @@
           ease: "power2.in",
           onComplete: () => {
             updateDOM();
-            gsap.fromTo(stage, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" });
+            gsap.fromTo(stage, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" });
           },
         });
       } else {
@@ -1859,59 +2334,70 @@
       URL.revokeObjectURL(url);
     });
 
-    /* Accessible word-splitter: preserves unsplit screen-reader label */
+    /* Accessible word-splitter */
     function splitHeadingWords(el) {
       if (el.dataset.split) return [];
       el.dataset.split = "1";
-      const plain = el.textContent.trim();
-      el.setAttribute("aria-label", plain);
+      el.setAttribute("aria-label", el.textContent.trim());
       const innerNodes = Array.from(el.childNodes);
       el.innerHTML = "";
       const targets = [];
 
+      const wrapText = (text, parent) => {
+        text.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            parent.appendChild(document.createTextNode(part));
+          } else {
+            const mask = document.createElement("span");
+            mask.className = "word-mask";
+            mask.setAttribute("aria-hidden", "true");
+            const inner = document.createElement("span");
+            inner.className = "word-inner";
+            inner.textContent = part;
+            mask.appendChild(inner);
+            parent.appendChild(mask);
+            targets.push(inner);
+          }
+        });
+      };
+
       innerNodes.forEach((node) => {
         if (node.nodeType === 3) {
-          node.textContent.split(/(\s+)/).forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) {
-              el.appendChild(document.createTextNode(part));
-            } else {
-              const mask = document.createElement("span");
-              mask.className = "word-mask";
-              mask.setAttribute("aria-hidden", "true");
-              const inner = document.createElement("span");
-              inner.className = "word-inner";
-              inner.textContent = part;
-              mask.appendChild(inner);
-              el.appendChild(mask);
-              targets.push(inner);
-            }
-          });
+          wrapText(node.textContent, el);
         } else if (node.nodeType === 1) {
           const clone = node.cloneNode(false);
           clone.setAttribute("aria-hidden", "true");
-          node.textContent.split(/(\s+)/).forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) {
-              clone.appendChild(document.createTextNode(part));
-            } else {
-              const mask = document.createElement("span");
-              mask.className = "word-mask";
-              const inner = document.createElement("span");
-              inner.className = "word-inner";
-              inner.textContent = part;
-              mask.appendChild(inner);
-              clone.appendChild(mask);
-              targets.push(inner);
-            }
-          });
+          wrapText(node.textContent, clone);
           el.appendChild(clone);
         }
       });
       return targets;
     }
 
-    /* Initialize Lenis + GSAP ScrollTrigger choreography */
+    /* Additive 3D Pointer Tilt (fine pointer only) */
+    function init3DTilt() {
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      document.querySelectorAll(".tilt-card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          gsap.to(card, {
+            rotateY: x * 8,
+            rotateX: -y * 8,
+            transformPerspective: 900,
+            duration: 0.3,
+            ease: "power2.out",
+          });
+        });
+        card.addEventListener("pointerleave", () => {
+          gsap.to(card, { rotateY: 0, rotateX: 0, duration: 0.45, ease: "power3.out" });
+        });
+      });
+    }
+
+    /* Initialize Lenis + GSAP Choreography Across Every Section */
     function initMotion() {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.addEventListener("scroll", () => {
@@ -1919,9 +2405,10 @@
       }, { passive: true });
 
       if (reduced || !window.gsap || !window.ScrollTrigger || !window.Lenis) {
+        const c = document.getElementById("introCurtain");
+        if (c) c.classList.add("is-done");
         return;
       }
-
       gsap.registerPlugin(ScrollTrigger);
 
       const lenis = new Lenis({
@@ -1934,7 +2421,6 @@
       gsap.ticker.add((time) => lenis.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);
 
-      // Anchor links via Lenis
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", (e) => {
           const id = anchor.getAttribute("href");
@@ -1945,44 +2431,61 @@
         });
       });
 
-      // Scroll progress bar
+      // Scroll progress hairline
       gsap.to("#scrollProgress", {
         scaleX: 1,
         ease: "none",
         scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.15 },
       });
+      // 1. Opening Curtain → Hero Entrance Choreography
+      const curtain = document.getElementById("introCurtain");
+      const heroWords = splitHeadingWords(document.querySelector(".hero-title"));
+      const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      // Hero choreographed entrance
-      const heroTitle = document.querySelector(".hero-title");
-      const heroWords = splitHeadingWords(heroTitle);
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(heroWords, { yPercent: 105, opacity: 0, duration: 0.72, stagger: 0.045 }, 0.05)
-        .from(".hero-el", { y: 20, opacity: 0, duration: 0.65, stagger: 0.06 }, 0.18);
+      if (curtain) {
+        heroTl
+          .from(".intro-mark", { scale: 0.82, opacity: 0, duration: 0.45, ease: "back.out(1.6)" }, 0)
+          .to("#introPulsePath", { strokeDashoffset: 0, duration: 0.75, ease: "power2.inOut" }, 0.15)
+          .from([".intro-title", ".intro-sub"], { y: 14, opacity: 0, duration: 0.45, stagger: 0.08 }, 0.28)
+          .to(curtain, {
+            yPercent: -100,
+            duration: 0.78,
+            ease: "power4.inOut",
+            onComplete: () => curtain.classList.add("is-done"),
+          }, 1.05)
+          .from(heroWords, { yPercent: 105, opacity: 0, duration: 0.72, stagger: 0.045 }, 1.42)
+          .from(".hero-el", { y: 22, opacity: 0, duration: 0.65, stagger: 0.06 }, 1.54);
+      } else {
+        heroTl
+          .from(heroWords, { yPercent: 105, opacity: 0, duration: 0.72, stagger: 0.045 }, 0.05)
+          .from(".hero-el", { y: 22, opacity: 0, duration: 0.65, stagger: 0.06 }, 0.18);
+      }
 
-      // Subtle hero portrait parallax on scroll
+
+
       gsap.to("#heroPortrait", {
-        yPercent: -8,
+        yPercent: -10,
         ease: "none",
         scrollTrigger: { trigger: ".hero-card", start: "top top", end: "bottom top", scrub: true },
       });
 
-      // Section headings word-by-word reveal
+      // 2. Section Headings (Word-by-Word)
       document.querySelectorAll("section .sec-head .split-text").forEach((heading) => {
         const words = splitHeadingWords(heading);
         gsap.from(words, {
-          yPercent: 100,
+          yPercent: 105,
           opacity: 0,
-          duration: 0.6,
+          duration: 0.62,
           stagger: 0.035,
           ease: "power3.out",
           scrollTrigger: { trigger: heading, start: "top 86%", once: true },
         });
       });
 
-      // Standalone fade-up blocks
+      // 3. Standalone Fade-Up Blocks
       document.querySelectorAll(".anim-up").forEach((el) => {
         gsap.from(el, {
-          y: 22,
+          y: 26,
           opacity: 0,
           duration: 0.65,
           ease: "power3.out",
@@ -1990,20 +2493,38 @@
         });
       });
 
-      // Staggered card groups (capped under ~700ms total)
+      // 4. Staggered Card Groups (3D Rise)
       document.querySelectorAll(".stagger-group").forEach((group) => {
         const items = group.querySelectorAll(".stagger-item");
         gsap.from(items, {
-          y: 24,
+          y: 30,
           opacity: 0,
-          duration: 0.62,
-          stagger: 0.06,
+          rotateX: 6,
+          transformPerspective: 900,
+          duration: 0.66,
+          stagger: 0.065,
           ease: "power3.out",
           scrollTrigger: { trigger: group, start: "top 85%", once: true },
         });
       });
 
-      // Authority numbers count-up
+      // 5. Parallax on Background & Gallery Photos
+      document.querySelectorAll(".parallax-img").forEach((img) => {
+        gsap.to(img, {
+          yPercent: -12,
+          ease: "none",
+          scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true },
+        });
+      });
+
+      // 6. Scrubbed Career Timeline Fill
+      gsap.to("#timelineFill", {
+        scaleY: 1,
+        ease: "none",
+        scrollTrigger: { trigger: "#careerTimeline", start: "top 75%", end: "bottom 75%", scrub: 0.3 },
+      });
+
+      // 7. Authority Count-Up
       ScrollTrigger.create({
         trigger: "#numbers",
         start: "top 84%",
@@ -2027,6 +2548,8 @@
         },
       });
 
+      init3DTilt();
+
       window.addEventListener("beforeunload", () => {
         clearInterval(reviewTimer);
         lenis.destroy();
@@ -2035,6 +2558,10 @@
 
     renderInnovation("rabit", false);
     selectLocation("clinic", false);
+    setTimeout(() => {
+      const c = document.getElementById("introCurtain");
+      if (c && !c.classList.contains("is-done") && !window.gsap) c.classList.add("is-done");
+    }, 1800);
     window.addEventListener("load", initMotion);
   </script>
 </body>
