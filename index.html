@@ -11,7 +11,15 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Iconify for Solar Icons -->
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script>
+
+  <!-- Single Smooth-Scroll Engine (Lenis) + GSAP & ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -35,141 +43,136 @@
 
   <style>
     :root {
-      /* Slate Blue & Silver Gradient Palette */
-      --obsidian: #101820;
-      --slate: #354B60;
-      --steel: #7394AC;
-      --silver: #B8D0DE;
-      --ice: #F0F5F7;
+      /* Refined Slate, Obsidian & Ice Editorial Palette */
+      --obsidian: #0d151c;
+      --slate: #2b3f52;
+      --steel: #5a7b94;
+      --silver: #b9cedb;
+      --ice: #f3f7f9;
+      --surface: #ffffff;
+      --line: rgba(13, 21, 28, 0.1);
+      --line-light: rgba(243, 247, 249, 0.16);
+      --wa: #16a34a;
+      --wa-dark: #15803d;
 
       /* Typography */
-      --font-main: "Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
 
-      /* Pure Glassmorphism */
-      --glass-light: rgba(240, 245, 247, 0.58);
-      --glass-strong: rgba(240, 245, 247, 0.78);
-      --glass-border-light: rgba(255, 255, 255, 0.84);
-      --glass-border-dark: rgba(184, 208, 222, 0.28);
-      --glass-shadow: 0 20px 48px rgba(16, 24, 32, 0.11);
+      /* Motion Curves (from animation-principles) */
+      --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
 
-      /* Pure Claymorphism */
-      --clay-light-bg: linear-gradient(145deg, #f9fcfd 0%, #ddeaf2 100%);
-      --clay-light-shadow:
-        12px 14px 28px rgba(16, 24, 32, 0.11),
-        -8px -8px 20px rgba(255, 255, 255, 0.94),
-        inset 3px 3px 7px rgba(255, 255, 255, 0.95),
-        inset -4px -4px 10px rgba(115, 148, 172, 0.22);
-
-      --clay-dark-bg: linear-gradient(145deg, #3f5870 0%, #101820 100%);
-      --clay-dark-shadow:
-        0 14px 28px rgba(16, 24, 32, 0.32),
-        inset 2px 3px 6px rgba(184, 208, 222, 0.32),
-        inset -3px -4px 8px rgba(8, 12, 16, 0.55);
-
-      --clay-steel-bg: linear-gradient(145deg, #86a7bf 0%, #354B60 100%);
-      --wa-bg: linear-gradient(145deg, #22c55e 0%, #15803d 100%);
-      --wa-shadow:
-        0 12px 24px rgba(21, 128, 61, 0.24),
-        inset 2px 3px 5px rgba(255, 255, 255, 0.38),
-        inset -3px -4px 8px rgba(10, 66, 30, 0.35);
+      /* Elevation */
+      --shadow-sm: 0 4px 14px rgba(13, 21, 28, 0.05);
+      --shadow-md: 0 18px 44px rgba(13, 21, 28, 0.08);
+      --shadow-lg: 0 28px 64px rgba(13, 21, 28, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { font-size: 16px; }
     body {
-      font-family: var(--font-main);
-      background: linear-gradient(160deg, #e3edf3 0%, #f0f5f7 38%, #d2e2ec 74%, #c4d7e4 100%);
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 85% 6%, rgba(185, 206, 219, 0.35), transparent 42%),
+        radial-gradient(circle at 8% 38%, rgba(90, 123, 148, 0.12), transparent 38%),
+        var(--ice);
       color: var(--obsidian);
       line-height: 1.58;
       overflow-x: hidden;
-      padding-bottom: 92px;
-      min-height: 100vh;
+      padding-bottom: 96px;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* Subtle top scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--slate), var(--steel));
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 100;
+      pointer-events: none;
+    }
+
     a { color: inherit; text-decoration: none; }
     button, input, select { font: inherit; }
     img { display: block; max-width: 100%; }
+    iconify-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-    /* Atmospheric Mesh Orbs */
-    .ambient-layer {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      will-change: transform;
-      animation: driftOrb 22s ease-in-out infinite alternate;
-    }
-    .orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, rgba(53,75,96,0.32), rgba(115,148,172,0.14)); top: -150px; right: -110px; }
-    .orb-2 { width: 460px; height: 460px; background: radial-gradient(circle, rgba(115,148,172,0.34), rgba(184,208,222,0.18)); top: 34%; left: -140px; animation-delay: -7s; }
-    .orb-3 { width: 440px; height: 440px; background: radial-gradient(circle, rgba(16,24,32,0.20), rgba(53,75,96,0.14)); bottom: 6%; right: -100px; animation-delay: -13s; }
-    @keyframes driftOrb {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(30px, 34px, 0) scale(1.06); }
+    :focus-visible {
+      outline: 2px solid var(--slate);
+      outline-offset: 3px;
     }
 
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
-    /* Sticky Glass Navbar */
+    /* Word-split accessibility & mask helper */
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.06em;
+      margin-bottom: -0.06em;
+    }
+    .word-inner {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    /* =======================================================
+       STICKY EDITORIAL NAVBAR
+       ======================================================= */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(240, 245, 247, 0.64);
-      backdrop-filter: blur(22px) saturate(145%);
-      -webkit-backdrop-filter: blur(22px) saturate(145%);
-      border-bottom: 1.5px solid var(--glass-border-light);
-      transition: background 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+      background: rgba(243, 247, 249, 0.72);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border-bottom: 1px solid var(--line);
+      transition: background 0.25s var(--ease-enter), box-shadow 0.25s var(--ease-enter);
     }
     .navbar.scrolled {
-      background: rgba(240, 245, 247, 0.88);
-      box-shadow: 0 10px 30px rgba(16, 24, 32, 0.08);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 28px rgba(13, 21, 28, 0.06);
     }
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 74px;
+      gap: 16px;
+      min-height: 72px;
       padding: 10px 0;
     }
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .monogram {
-      width: 42px;
-      height: 42px;
-      min-width: 42px;
-      flex-shrink: 0;
-      border-radius: 14px;
-      background: var(--clay-dark-bg);
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: 12px;
+      background: var(--obsidian);
       color: var(--ice);
-      font-size: 1.02rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
       display: grid;
       place-items: center;
-      box-shadow: var(--clay-dark-shadow);
+      letter-spacing: -0.02em;
     }
-    .brand-copy { min-width: 0; }
     .brand-copy strong {
       display: block;
-      font-size: 1.08rem;
+      font-size: 1rem;
       font-weight: 700;
-      color: var(--obsidian);
       letter-spacing: -0.02em;
       line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .brand-copy span {
       display: block;
@@ -183,15 +186,32 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      gap: 26px;
+      font-size: 0.85rem;
+      font-weight: 500;
       color: var(--slate);
     }
-    .nav-links a { transition: color 0.2s var(--ease-out); }
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s var(--ease-enter);
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background: var(--obsidian);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.28s var(--ease-enter);
+    }
     .nav-links a:hover { color: var(--obsidian); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
 
-    /* Clay & Glass Buttons */
+    /* Buttons (Micro-interactions: 150ms–200ms) */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -199,137 +219,149 @@
       gap: 8px;
       padding: 12px 22px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       letter-spacing: -0.01em;
-      border: none;
+      border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), filter 0.24s var(--ease-out);
       white-space: nowrap;
+      transition: transform 0.18s var(--ease-enter), box-shadow 0.22s var(--ease-enter), background 0.2s var(--ease-enter);
     }
     .btn:active { transform: scale(0.96); }
-    .btn-clay-dark { background: var(--clay-dark-bg); color: var(--ice); box-shadow: var(--clay-dark-shadow); }
-    .btn-clay-dark:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .btn-clay-light { background: var(--clay-light-bg); color: var(--obsidian); box-shadow: var(--clay-light-shadow); }
-    .btn-clay-light:hover { transform: translateY(-2px); }
-    .btn-glass {
-      background: var(--glass-light);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid var(--glass-border-light);
-      color: var(--obsidian);
-      box-shadow: 0 8px 22px rgba(16, 24, 32, 0.08);
+    .btn-primary {
+      background: var(--obsidian);
+      color: var(--ice);
+      box-shadow: 0 10px 24px rgba(13, 21, 28, 0.18);
     }
-    .btn-glass:hover { background: rgba(255, 255, 255, 0.88); transform: translateY(-2px); }
-    .btn-clay-wa { background: var(--wa-bg); color: #fff; box-shadow: var(--wa-shadow); }
-    .btn-clay-wa:hover { transform: translateY(-2px); }
+    .btn-primary:hover { transform: translateY(-2px); background: #192734; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--obsidian);
+      border-color: var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover { transform: translateY(-2px); border-color: var(--slate); }
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.22);
+    }
+    .btn-wa:hover { transform: translateY(-2px); background: var(--wa-dark); }
 
     /* =======================================================
-       1. HERO — CLEAN UNOBSTRUCTED PORTRAIT + SPACED FLOATING DOCK
+       1. HERO — EDITORIAL COMPOSITION + PARALLAX PORTRAIT
        ======================================================= */
-    .hero-wrap { padding: 28px 0 14px; }
-    .hero-glass {
+    .hero-wrap { padding: 36px 0 20px; }
+    .hero-card {
       display: grid;
-      grid-template-columns: 1.06fr 0.94fr;
-      gap: 44px;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
       align-items: center;
-      background: linear-gradient(135deg, rgba(240, 245, 247, 0.74) 0%, rgba(184, 208, 222, 0.36) 100%);
-      backdrop-filter: blur(24px) saturate(140%);
-      -webkit-backdrop-filter: blur(24px) saturate(140%);
-      border: 1.5px solid var(--glass-border-light);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
       border-radius: 36px;
-      padding: 48px 46px;
-      box-shadow: var(--glass-shadow);
+      padding: 52px 48px;
+      box-shadow: var(--shadow-md);
       position: relative;
       overflow: hidden;
-    }
-
-    /* Smooth Hero Entrance */
-    .hero-anim {
-      opacity: 0;
-      transform: translateY(18px);
-      animation: smoothFadeUp 0.75s var(--ease-out) forwards;
-    }
-    .hero-anim.d1 { animation-delay: 0.06s; }
-    .hero-anim.d2 { animation-delay: 0.14s; }
-    .hero-anim.d3 { animation-delay: 0.22s; }
-    .hero-anim.d4 { animation-delay: 0.30s; }
-    @keyframes smoothFadeUp {
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
-      background: var(--clay-light-bg);
-      box-shadow: 6px 6px 14px rgba(16, 24, 32, 0.08), -4px -4px 10px rgba(255, 255, 255, 0.9), inset 2px 2px 4px #fff;
-      font-size: 0.75rem;
+      background: var(--ice);
+      border: 1px solid var(--line);
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--slate);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
     .pulse-dot {
-      width: 8px;
-      height: 8px;
-      min-width: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: #16a34a;
-      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.22);
-      animation: pulse 2.2s ease-in-out infinite;
+      background: var(--wa);
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
+      animation: pulse 2.4s ease-in-out infinite;
     }
     @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.24); opacity: 0.7; }
+      50% { transform: scale(1.25); opacity: 0.65; }
     }
+
     .hero-title {
-      font-size: clamp(2.25rem, 4.3vw, 3.55rem);
-      font-weight: 700;
-      line-height: 1.07;
-      letter-spacing: -0.035em;
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
       color: var(--obsidian);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .hero-title span {
-      background: linear-gradient(95deg, var(--slate) 0%, var(--steel) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero-title em {
+      font-style: italic;
+      color: var(--slate);
     }
-    .hero-role { font-size: 0.96rem; font-weight: 600; color: var(--slate); margin-bottom: 14px; }
-    .hero-bio { font-size: 0.96rem; color: var(--slate); max-width: 530px; margin-bottom: 20px; }
-    .degree-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-    .deg-clay {
-      font-size: 0.73rem;
+    .hero-role {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--slate);
+      margin-bottom: 14px;
+    }
+    .hero-bio {
+      font-size: 0.96rem;
+      color: var(--slate);
+      max-width: 530px;
+      margin-bottom: 22px;
+    }
+    .degree-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+    .deg-tag {
+      font-size: 0.72rem;
       font-weight: 600;
       padding: 6px 12px;
-      border-radius: 12px;
-      background: var(--clay-light-bg);
+      border-radius: 999px;
+      background: var(--ice);
+      border: 1px solid var(--line);
       color: var(--obsidian);
-      box-shadow: 4px 5px 12px rgba(16, 24, 32, 0.08), -3px -3px 8px rgba(255,255,255,0.9), inset 1.5px 1.5px 3px #fff;
     }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
     .hero-mini-stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 26px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(53, 75, 96, 0.16);
+      gap: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
     }
     .hero-mini-stats div strong {
       display: block;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: -0.03em;
-      color: var(--obsidian);
-      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
     }
-    .hero-mini-stats div span { font-size: 0.74rem; color: var(--slate); font-weight: 500; }
+    .hero-mini-stats div span {
+      font-size: 0.74rem;
+      color: var(--steel);
+      font-weight: 500;
+    }
 
-    /* =======================================================
-       RIGHT COLUMN: SPACIOUS PORTRAIT + NON-OVERLAPPING FLOATING STACK
-       ======================================================= */
+    /* Right column: Spacious, unobstructed portrait + live review dock */
     .doctor-showcase {
       display: flex;
       flex-direction: column;
@@ -337,107 +369,63 @@
       gap: 18px;
       width: 100%;
     }
-
-    /* Top Row: Two Compact Floating Glass Credential Chips (Clear of Portrait!) */
     .cred-float-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
       width: 100%;
+      max-width: 390px;
     }
-    .cred-chip-glass {
-      display: inline-flex;
+    .cred-chip {
+      display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 15px;
-      border-radius: 18px;
-      background: rgba(240, 245, 247, 0.76);
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 12px 28px rgba(16, 24, 32, 0.10), inset 1.5px 1.5px 4px #fff;
-      animation: smoothFloat 6s ease-in-out infinite;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
     }
-    .cred-chip-glass:nth-child(2) { animation-delay: -3s; }
-    @keyframes smoothFloat {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -5px, 0); }
-    }
-    .clay-icon-sm {
+    .chip-icon {
       width: 34px;
       height: 34px;
-      min-width: 34px;
-      border-radius: 11px;
-      background: var(--clay-dark-bg);
+      border-radius: 10px;
+      background: var(--obsidian);
       color: var(--ice);
       display: grid;
       place-items: center;
-      font-size: 0.92rem;
-      box-shadow: var(--clay-dark-shadow);
+      font-size: 1.05rem;
     }
-    .cred-chip-glass strong { display: block; font-size: 0.8rem; font-weight: 700; color: var(--obsidian); line-height: 1.15; }
-    .cred-chip-glass span { display: block; font-size: 0.69rem; color: var(--slate); }
+    .cred-chip strong { display: block; font-size: 0.75rem; font-weight: 700; line-height: 1.2; }
+    .cred-chip span { display: block; font-size: 0.67rem; color: var(--steel); }
 
-    /* Center: Completely Unobstructed Arched Portrait with Soft Halo */
-    .portrait-stage {
+    .portrait-frame {
       position: relative;
-      display: grid;
-      place-items: center;
       width: 100%;
-      padding: 8px 0;
-    }
-    .portrait-halo {
-      position: absolute;
-      width: 320px;
-      height: 320px;
-      border-radius: 44% 56% 50% 50% / 46% 44% 56% 54%;
-      background: linear-gradient(145deg, var(--silver) 0%, var(--steel) 60%, var(--slate) 100%);
-      opacity: 0.45;
-      filter: blur(16px);
-      animation: morphHalo 12s ease-in-out infinite alternate;
-      z-index: 0;
-    }
-    @keyframes morphHalo {
-      0% { border-radius: 44% 56% 50% 50% / 46% 44% 56% 54%; transform: rotate(0deg) scale(1); }
-      100% { border-radius: 56% 44% 46% 54% / 54% 46% 54% 46%; transform: rotate(8deg) scale(1.04); }
-    }
-    .portrait-clay {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 330px;
-      height: 360px;
-      border-radius: 165px 165px 32px 32px;
+      max-width: 350px;
+      aspect-ratio: 4 / 4.45;
+      border-radius: 175px 175px 28px 28px;
       overflow: hidden;
-      border: 5px solid var(--ice);
-      background: var(--clay-dark-bg);
-      box-shadow:
-        18px 22px 46px rgba(16, 24, 32, 0.22),
-        -10px -10px 24px rgba(255, 255, 255, 0.82);
+      border: 4px solid #fff;
+      background: var(--obsidian);
+      box-shadow: var(--shadow-lg);
     }
-    .portrait-clay img {
+    .portrait-frame img {
       width: 100%;
-      height: 100%;
+      height: 112%;
       object-fit: cover;
       object-position: center top;
-      transition: transform 0.8s var(--ease-out);
+      will-change: transform;
     }
-    .portrait-clay:hover img { transform: scale(1.03); }
 
-    /* Bottom: Sleek Floating Glass Live-Review Card (Zero Overlap!) */
-    .review-dock-glass {
+    .review-dock {
       width: 100%;
-      max-width: 420px;
-      padding: 16px 20px;
-      border-radius: 24px;
-      background: rgba(240, 245, 247, 0.78);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border: 1.5px solid rgba(255, 255, 255, 0.94);
-      box-shadow: 0 18px 38px rgba(16, 24, 32, 0.13), inset 2px 2px 5px #fff;
-      animation: smoothFloat 7s ease-in-out infinite;
-      animation-delay: -1.5s;
+      max-width: 390px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
     }
     .review-dock-top {
       display: flex;
@@ -451,17 +439,16 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: var(--clay-steel-bg);
+      background: var(--slate);
       color: var(--ice);
       font-size: 0.74rem;
       font-weight: 700;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: inset 1.5px 1.5px 3px rgba(240,245,247,0.45);
     }
-    .rev-name { font-size: 0.8rem; font-weight: 700; color: var(--obsidian); line-height: 1.15; }
-    .rev-stars { font-size: 0.7rem; color: var(--slate); letter-spacing: 1px; }
+    .rev-name { font-size: 0.8rem; font-weight: 700; line-height: 1.15; }
+    .rev-stars { color: #d97706; display: flex; gap: 1px; font-size: 0.78rem; margin-top: 2px; }
     .rev-dots { display: flex; gap: 5px; }
     .rev-dot {
       width: 7px;
@@ -470,32 +457,32 @@
       border: none;
       background: var(--silver);
       cursor: pointer;
-      transition: width 0.35s var(--ease-out), background 0.35s var(--ease-out);
+      transition: width 0.3s var(--ease-enter), background 0.3s var(--ease-enter);
     }
-    .rev-dot.active { width: 20px; background: var(--slate); }
+    .rev-dot.active { width: 20px; background: var(--obsidian); }
     .rev-quote {
       font-size: 0.82rem;
       color: var(--slate);
       line-height: 1.48;
       min-height: 40px;
-      transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+      transition: opacity 0.28s var(--ease-enter), transform 0.28s var(--ease-enter);
     }
-    .rev-quote.switching {
-      opacity: 0;
-      transform: translateY(5px);
-    }
+    .rev-quote.switching { opacity: 0; transform: translateY(4px); }
 
     /* =======================================================
        SHARED SECTION HEADERS
        ======================================================= */
-    section { margin-top: 66px; }
+    section { margin-top: 84px; }
     .kicker {
-      font-size: 0.74rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--steel);
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
     .sec-head {
       display: flex;
@@ -503,178 +490,217 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
     .sec-head h2 {
-      font-size: clamp(1.75rem, 2.9vw, 2.45rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
       color: var(--obsidian);
-      line-height: 1.12;
+      line-height: 1.08;
+      max-width: 680px;
     }
-    .sec-head p { font-size: 0.92rem; color: var(--slate); max-width: 520px; }
+    .sec-head p {
+      font-size: 0.92rem;
+      color: var(--slate);
+      max-width: 440px;
+    }
 
     /* =======================================================
-       2. CLAYMORPHIC SPECIALTY CARDS (5-COL)
+       2. SPECIALTIES GRID
        ======================================================= */
-    .organ-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-    .organ-clay {
-      background: var(--clay-light-bg);
-      border-radius: 28px;
-      padding: 22px 18px 20px;
-      box-shadow: var(--clay-light-shadow);
+    .organ-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .organ-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+      gap: 20px;
+      transition: transform 0.25s var(--ease-enter), border-color 0.25s var(--ease-enter), box-shadow 0.25s var(--ease-enter);
     }
-    .organ-clay:hover { transform: translateY(-6px); }
+    .organ-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--slate);
+      box-shadow: var(--shadow-md);
+    }
     .organ-top { display: flex; justify-content: space-between; align-items: flex-start; }
-    .organ-icon-clay {
-      width: 54px;
-      height: 54px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #ffffff 0%, var(--silver) 100%);
-      display: grid;
-      place-items: center;
-      font-size: 1.45rem;
-      box-shadow: 6px 8px 16px rgba(53, 75, 96, 0.16), -4px -4px 10px rgba(255,255,255,0.95), inset 2px 2px 4px #fff;
-    }
-    .arrow-pill {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--glass-strong);
-      border: 1px solid #fff;
+    .organ-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--ice);
+      border: 1px solid var(--line);
       color: var(--slate);
       display: grid;
       place-items: center;
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: all 0.25s var(--ease-out);
+      font-size: 1.5rem;
+      transition: background 0.22s var(--ease-enter), color 0.22s var(--ease-enter);
     }
-    .organ-clay:hover .arrow-pill { background: var(--obsidian); color: var(--ice); transform: rotate(45deg); }
-    .organ-clay h3 { font-size: 0.96rem; font-weight: 700; color: var(--obsidian); margin-bottom: 5px; letter-spacing: -0.015em; }
-    .organ-clay p { font-size: 0.79rem; color: var(--slate); line-height: 1.45; }
+    .organ-card:hover .organ-icon {
+      background: var(--obsidian);
+      color: var(--ice);
+    }
+    .arrow-pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ice);
+      color: var(--slate);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      transition: transform 0.22s var(--ease-enter), background 0.22s var(--ease-enter), color 0.22s var(--ease-enter);
+    }
+    .organ-card:hover .arrow-pill {
+      background: var(--obsidian);
+      color: var(--ice);
+      transform: translate(2px, -2px);
+    }
+    .organ-card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.015em; }
+    .organ-card p { font-size: 0.79rem; color: var(--slate); line-height: 1.48; }
 
     /* =======================================================
        3. AUTHORITY NUMBERS STRIP
        ======================================================= */
     .authority-band {
-      margin-top: 48px;
-      border-radius: 34px;
-      background: linear-gradient(135deg, var(--obsidian) 0%, var(--slate) 56%, var(--steel) 100%);
-      padding: 36px 32px;
+      margin-top: 64px;
+      border-radius: 32px;
+      background: linear-gradient(140deg, var(--obsidian) 0%, #1c2c3a 60%, var(--slate) 100%);
+      padding: 40px 34px;
       color: var(--ice);
-      box-shadow: 0 24px 54px rgba(16, 24, 32, 0.28);
-      position: relative;
-      overflow: hidden;
+      box-shadow: var(--shadow-lg);
     }
-    .authority-band::before {
-      content: "";
-      position: absolute;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(184, 208, 222, 0.28), transparent 70%);
-      top: -120px;
-      left: 24%;
+    .authority-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
     }
-    .authority-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; z-index: 1; }
-    .stat-glass {
-      background: rgba(240, 245, 247, 0.10);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1.5px solid var(--glass-border-dark);
-      border-radius: 24px;
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-light);
+      border-radius: 22px;
       padding: 24px 20px;
-      transition: transform 0.28s var(--ease-out), background 0.28s var(--ease-out);
+      transition: background 0.24s var(--ease-enter), transform 0.24s var(--ease-enter);
     }
-    .stat-glass:hover { transform: translateY(-5px); background: rgba(240, 245, 247, 0.16); }
-    .stat-num { font-size: clamp(2rem, 3.2vw, 2.75rem); font-weight: 700; letter-spacing: -0.04em; color: var(--ice); line-height: 1.05; }
-    .stat-title { font-size: 0.88rem; font-weight: 600; margin-top: 8px; color: var(--silver); }
-    .stat-sub { font-size: 0.75rem; color: rgba(240, 245, 247, 0.72); margin-top: 2px; }
+    .stat-card:hover { background: rgba(255, 255, 255, 0.09); transform: translateY(-3px); }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: clamp(2.3rem, 3.6vw, 3.1rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      color: #fff;
+    }
+    .stat-title { font-size: 0.88rem; font-weight: 600; margin-top: 10px; color: var(--silver); }
+    .stat-sub { font-size: 0.75rem; color: rgba(243, 247, 249, 0.68); margin-top: 3px; }
 
     /* =======================================================
-       4. PIONEERED SURGICAL INNOVATIONS
+       4. PIONEERED INNOVATIONS (ANIMATED TAB SWITCH)
        ======================================================= */
-    .innov-glass {
-      background: var(--glass-light);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1.5px solid var(--glass-border-light);
-      border-radius: 34px;
-      padding: 32px;
-      box-shadow: var(--glass-shadow);
+    .innov-shell {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
     }
-    .innov-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+    .innov-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
     .innov-tab {
       text-align: left;
       padding: 18px 20px;
-      border-radius: 22px;
-      border: none;
-      background: var(--clay-light-bg);
-      box-shadow: var(--clay-light-shadow);
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--ice);
       cursor: pointer;
-      transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+      transition: background 0.22s var(--ease-enter), color 0.22s var(--ease-enter), border-color 0.22s var(--ease-enter), transform 0.18s var(--ease-enter);
     }
-    .innov-tab:hover { transform: translateY(-2px); }
-    .innov-tab.active { background: var(--clay-dark-bg); color: var(--ice); box-shadow: var(--clay-dark-shadow); }
-    .innov-tab strong { display: block; font-size: 1.04rem; font-weight: 700; }
-    .innov-tab span { display: block; font-size: 0.78rem; color: var(--slate); margin-top: 3px; }
-    .innov-tab.active strong { color: var(--ice); }
+    .innov-tab:hover { transform: translateY(-2px); border-color: var(--slate); }
+    .innov-tab.active {
+      background: var(--obsidian);
+      color: var(--ice);
+      border-color: var(--obsidian);
+    }
+    .innov-tab strong { display: block; font-size: 1rem; font-weight: 700; }
+    .innov-tab span { display: block; font-size: 0.77rem; color: var(--steel); margin-top: 3px; }
     .innov-tab.active span { color: var(--silver); }
 
     .innov-stage {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 26px;
+      gap: 28px;
       align-items: stretch;
-      background: rgba(240, 245, 247, 0.72);
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
-      border-radius: 26px;
-      padding: 26px;
-      animation: fadePanel 0.4s var(--ease-out);
-    }
-    @keyframes fadePanel {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      background: var(--ice);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      will-change: transform, opacity;
     }
     .award-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 6px 13px;
       border-radius: 999px;
-      background: var(--clay-light-bg);
-      box-shadow: 4px 5px 12px rgba(16, 24, 32, 0.08), inset 1.5px 1.5px 3px #fff;
+      background: var(--surface);
+      border: 1px solid var(--line);
       color: var(--slate);
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.73rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .innov-stage h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--obsidian);
       margin-bottom: 12px;
     }
-    .innov-stage h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; color: var(--obsidian); line-height: 1.2; margin-bottom: 10px; }
-    .innov-stage p { font-size: 0.9rem; color: var(--slate); margin-bottom: 18px; }
-    .compare-glass {
-      border-radius: 22px;
-      background: linear-gradient(155deg, var(--obsidian), var(--slate));
+    .innov-stage p { font-size: 0.91rem; color: var(--slate); margin-bottom: 20px; }
+    .compare-box {
+      border-radius: 20px;
+      background: var(--obsidian);
       color: var(--ice);
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      box-shadow: var(--clay-dark-shadow);
+      gap: 12px;
     }
     .compare-row {
-      padding: 13px 15px;
-      border-radius: 16px;
-      background: rgba(240, 245, 247, 0.08);
-      border: 1px solid rgba(184, 208, 222, 0.22);
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-light);
       font-size: 0.82rem;
     }
-    .compare-row strong { display: block; color: var(--silver); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+    .compare-row.highlight {
+      background: rgba(90, 123, 148, 0.28);
+      border-color: rgba(185, 206, 219, 0.45);
+    }
+    .compare-row strong {
+      display: block;
+      color: var(--silver);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
 
     /* =======================================================
        5. PATIENT STORIES MARQUEE
@@ -683,246 +709,285 @@
       overflow: hidden;
       mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-      padding: 14px 0;
+      padding: 8px 0;
     }
-    .marquee-track { display: flex; gap: 20px; width: max-content; animation: scrollReviews 38s linear infinite; }
+    .marquee-track {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+      animation: scrollReviews 42s linear infinite;
+    }
     .marquee-track:hover { animation-play-state: paused; }
     @keyframes scrollReviews {
       0% { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(-50%, 0, 0); }
     }
-    .story-clay {
-      width: 335px;
-      background: var(--clay-light-bg);
-      border-radius: 26px;
+    .story-card {
+      width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
       padding: 22px;
-      box-shadow: var(--clay-light-shadow);
+      box-shadow: var(--shadow-sm);
       flex-shrink: 0;
     }
-    .story-clay .stars { color: var(--slate); font-size: 0.88rem; letter-spacing: 1px; margin-bottom: 8px; }
-    .story-clay p { font-size: 0.86rem; color: var(--slate); line-height: 1.5; }
+    .story-card p { font-size: 0.85rem; color: var(--slate); line-height: 1.52; margin-top: 10px; }
     .story-meta {
-      margin-top: 14px;
+      margin-top: 16px;
       display: flex;
       align-items: center;
       gap: 10px;
       padding-top: 12px;
-      border-top: 1px solid rgba(115, 148, 172, 0.24);
+      border-top: 1px solid var(--line);
     }
     .story-meta strong { display: block; font-size: 0.82rem; color: var(--obsidian); }
-    .story-meta span { font-size: 0.72rem; color: var(--steel); font-weight: 600; }
+    .story-meta span { font-size: 0.72rem; color: var(--steel); font-weight: 500; }
 
     /* =======================================================
-       6. CREDENTIALS, AWARDS & PREP
+       6. CREDENTIALS & PREP
        ======================================================= */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
-    .glass-panel {
-      background: var(--glass-light);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1.5px solid var(--glass-border-light);
-      border-radius: 30px;
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
       padding: 28px;
-      box-shadow: var(--glass-shadow);
+      box-shadow: var(--shadow-sm);
     }
-    .glass-panel h3 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .panel h3 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 400;
       color: var(--obsidian);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       padding-bottom: 12px;
-      border-bottom: 1px solid rgba(115, 148, 172, 0.24);
+      border-bottom: 1px solid var(--line);
     }
-    .timeline { display: grid; gap: 16px; }
-    .tl-item { padding-left: 16px; border-left: 2.5px solid var(--steel); }
-    .tl-item strong { display: block; font-size: 0.93rem; color: var(--obsidian); }
+    .timeline { display: grid; gap: 18px; }
+    .tl-item { padding-left: 16px; border-left: 2px solid var(--steel); }
+    .tl-item strong { display: block; font-size: 0.93rem; }
     .tl-meta { font-size: 0.76rem; font-weight: 600; color: var(--steel); margin: 2px 0 4px; }
     .tl-item p { font-size: 0.84rem; color: var(--slate); }
 
-    .awards-list { display: grid; gap: 11px; }
-    .award-clay {
+    .awards-list { display: grid; gap: 10px; }
+    .award-row {
       display: flex;
       gap: 12px;
       align-items: flex-start;
       padding: 12px 14px;
-      border-radius: 18px;
-      background: var(--clay-light-bg);
-      box-shadow: 6px 6px 14px rgba(16, 24, 32, 0.07), -4px -4px 10px rgba(255,255,255,0.9), inset 1.5px 1.5px 3px #fff;
+      border-radius: 16px;
+      background: var(--ice);
+      border: 1px solid var(--line);
     }
     .award-yr {
-      min-width: 52px;
+      min-width: 50px;
       text-align: center;
-      padding: 5px 8px;
-      border-radius: 10px;
-      background: var(--clay-dark-bg);
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--obsidian);
       color: var(--ice);
       font-size: 0.72rem;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
-    .award-clay div { font-size: 0.83rem; font-weight: 600; color: var(--obsidian); }
-    .award-clay span { display: block; font-size: 0.74rem; color: var(--slate); font-weight: 400; }
+    .award-row div { font-size: 0.83rem; font-weight: 600; color: var(--obsidian); }
+    .award-row span { display: block; font-size: 0.74rem; color: var(--slate); font-weight: 400; }
 
-    .prep-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; }
-    .report-checks { display: grid; gap: 11px; margin-top: 14px; }
-    .report-clay {
+    .prep-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+    .report-checks { display: grid; gap: 10px; margin-top: 12px; }
+    .report-item {
       display: flex;
       align-items: center;
       gap: 12px;
       padding: 13px 15px;
-      border-radius: 18px;
-      background: var(--clay-light-bg);
-      box-shadow: 6px 6px 14px rgba(16, 24, 32, 0.08), -4px -4px 10px rgba(255,255,255,0.9), inset 1.5px 1.5px 3px #fff;
+      border-radius: 16px;
+      background: var(--ice);
+      border: 1px solid var(--line);
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      color: var(--obsidian);
+      transition: background 0.18s var(--ease-enter), border-color 0.18s var(--ease-enter);
     }
-    .report-clay:has(input:checked) { background: linear-gradient(145deg, #e7f1f7 0%, #c9dde9 100%); }
-    .report-clay input { width: 17px; height: 17px; accent-color: var(--slate); }
+    .report-item:has(input:checked) { background: #e6eff5; border-color: var(--slate); }
+    .report-item input { width: 17px; height: 17px; accent-color: var(--obsidian); }
 
-    .tumor-dark-glass {
-      border-radius: 30px;
+    .tumor-card {
+      border-radius: 28px;
       background: linear-gradient(155deg, var(--obsidian) 0%, var(--slate) 100%);
       color: var(--ice);
-      padding: 30px;
+      padding: 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
-      box-shadow: var(--clay-dark-shadow);
+      gap: 20px;
+      box-shadow: var(--shadow-lg);
     }
-    .tumor-dark-glass h3 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
-    .tumor-dark-glass p { font-size: 0.87rem; color: var(--silver); }
+    .tumor-card h3 { font-family: var(--font-serif); font-size: 1.9rem; font-weight: 400; line-height: 1.15; }
+    .tumor-card p { font-size: 0.88rem; color: var(--silver); }
 
     /* =======================================================
-       7. 3 LOCATIONS ROUTER & BOOKING
+       7. LOCATIONS & BOOKING
        ======================================================= */
-    .loc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .loc-clay {
-      background: var(--clay-light-bg);
-      border-radius: 28px;
+    .loc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .loc-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 24px;
       padding: 24px;
-      box-shadow: var(--clay-light-shadow);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      border: 2px solid transparent;
-      transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+      gap: 16px;
+      transition: transform 0.22s var(--ease-enter), border-color 0.22s var(--ease-enter), box-shadow 0.22s var(--ease-enter);
     }
-    .loc-clay.selected { border-color: var(--slate); transform: translateY(-5px); }
+    .loc-card.selected {
+      border-color: var(--obsidian);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
     .loc-badge {
       display: inline-block;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--obsidian);
       color: var(--ice);
       margin-bottom: 10px;
     }
-    .loc-clay h3 { font-size: 1.24rem; font-weight: 700; letter-spacing: -0.02em; color: var(--obsidian); }
+    .loc-card h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.02em; }
     .loc-meta { display: grid; gap: 7px; font-size: 0.83rem; color: var(--slate); margin-top: 8px; }
     .loc-meta strong { color: var(--obsidian); }
-    .loc-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(115, 148, 172, 0.24); }
+    .loc-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
 
     .booking-shell {
-      border-radius: 36px;
-      background: linear-gradient(135deg, var(--obsidian) 0%, var(--slate) 58%, var(--steel) 100%);
+      border-radius: 32px;
+      background: linear-gradient(140deg, var(--obsidian) 0%, #1c2c3a 60%, var(--slate) 100%);
       padding: 36px;
       color: var(--ice);
       display: grid;
       grid-template-columns: 0.92fr 1.08fr;
-      gap: 30px;
+      gap: 32px;
       align-items: start;
-      box-shadow: 0 26px 56px rgba(16, 24, 32, 0.28);
+      box-shadow: var(--shadow-lg);
     }
-    .booking-shell h2 { font-size: 1.95rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
-    .map-frame { margin-top: 16px; width: 100%; height: 220px; border-radius: 22px; border: 1.5px solid var(--glass-border-dark); background: var(--obsidian); }
-    .form-glass {
-      background: rgba(240, 245, 247, 0.92);
-      backdrop-filter: blur(20px);
+    .booking-shell h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.12;
+    }
+    .map-frame {
+      margin-top: 16px;
+      width: 100%;
+      height: 220px;
+      border-radius: 20px;
+      border: 1px solid var(--line-light);
+      background: var(--obsidian);
+    }
+    .form-card {
+      background: var(--surface);
       color: var(--obsidian);
-      border-radius: 28px;
+      border-radius: 24px;
       padding: 26px;
-      box-shadow: 0 18px 36px rgba(16, 24, 32, 0.24), inset 2px 2px 5px #fff;
+      box-shadow: var(--shadow-lg);
     }
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
     .f-group { display: flex; flex-direction: column; gap: 5px; font-size: 0.82rem; }
     .f-group label { font-weight: 600; color: var(--obsidian); }
-    .f-group input, .f-group select { padding: 11px 13px; border-radius: 14px; border: 1.5px solid var(--silver); background: #ffffff; color: var(--obsidian); }
+    .f-group input, .f-group select {
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(13, 21, 28, 0.16);
+      background: var(--ice);
+      color: var(--obsidian);
+      transition: border-color 0.18s var(--ease-enter), background 0.18s var(--ease-enter);
+    }
+    .f-group input:focus, .f-group select:focus {
+      background: #fff;
+      border-color: var(--obsidian);
+      outline: none;
+    }
     .full { grid-column: 1 / -1; }
     .hp { display: none; }
-    .toast { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-size: 0.84rem; display: none; }
+    .toast { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 0.84rem; display: none; }
 
     /* Footer */
-    footer { margin-top: 62px; background: var(--obsidian); color: var(--silver); padding: 40px 0 26px; font-size: 0.82rem; }
-    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid rgba(184, 208, 222, 0.16); }
-    .footer-grid h4 { color: var(--ice); margin-bottom: 10px; font-size: 0.9rem; }
+    footer {
+      margin-top: 72px;
+      background: var(--obsidian);
+      color: var(--silver);
+      padding: 44px 0 28px;
+      font-size: 0.82rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line-light);
+    }
+    .footer-grid h4 { color: #fff; margin-bottom: 10px; font-size: 0.9rem; }
     .footer-grid ul { list-style: none; display: grid; gap: 6px; }
-    .footer-bottom { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.76rem; opacity: 0.78; }
-
-    /* Floating Glass Contact Dock */
-    .fab-dock {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 70;
+    .footer-bottom {
+      margin-top: 16px;
       display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       gap: 10px;
-      padding: 8px;
-      border-radius: 999px;
-      background: rgba(240, 245, 247, 0.76);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1.5px solid #fff;
-      box-shadow: 0 14px 32px rgba(16, 24, 32, 0.22);
+      font-size: 0.75rem;
+      opacity: 0.78;
     }
 
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* Floating Contact Dock */
+    .fab-dock {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 70;
+      display: flex;
+      gap: 8px;
+      padding: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 32px rgba(13, 21, 28, 0.16);
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      .orb, .portrait-halo, .cred-chip-glass, .review-dock-glass, .marquee-track, .pulse-dot { animation: none !important; }
-      .hero-anim, .reveal { opacity: 1; transform: none; animation: none; transition: none; }
+      .marquee-track, .pulse-dot { animation: none !important; }
+      .word-inner { transform: none !important; opacity: 1 !important; }
     }
     @media (max-width: 1080px) {
       .nav-links { display: none; }
-      .hero-glass, .innov-stage, .two-col, .prep-grid, .booking-shell { grid-template-columns: 1fr; }
+      .hero-card, .innov-stage, .two-col, .prep-grid, .booking-shell { grid-template-columns: 1fr; }
       .organ-grid { grid-template-columns: repeat(2, 1fr); }
       .authority-grid { grid-template-columns: repeat(2, 1fr); }
       .loc-grid, .footer-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .container { padding: 0 14px; }
-      .nav-inner { min-height: 62px; padding: 8px 0; gap: 8px; }
-      .monogram { width: 34px; height: 34px; min-width: 34px; font-size: 0.9rem; border-radius: 10px; }
-      .brand-copy strong { font-size: 0.96rem; }
-      .brand-copy span { font-size: 0.64rem; }
-      .nav-cta { padding: 8px 12px; font-size: 0.74rem; }
-      .hero-glass { padding: 24px 18px; gap: 28px; }
-      .portrait-clay { max-width: 280px; height: 320px; }
-      .cred-chip-glass { width: 100%; justify-content: flex-start; }
+      .container { padding: 0 16px; }
+      .hero-card { padding: 28px 20px; gap: 30px; }
+      .cred-float-row { grid-template-columns: 1fr; }
       .organ-grid, .innov-tabs, .authority-grid, .form-grid { grid-template-columns: 1fr; }
-      .booking-shell { padding: 22px 16px; }
+      .booking-shell { padding: 24px 18px; }
+      .nav-cta { padding: 9px 14px; font-size: 0.78rem; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-layer" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Minimal Sticky Glass Navbar -->
+  <!-- Minimal Sticky Navbar -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <div class="monogram">DR</div>
+        <div class="monogram" aria-hidden="true">DR</div>
         <div class="brand-copy">
           <strong>Dr. Demo</strong>
           <span>Surgical Oncologist &amp; Robotic Surgeon</span>
@@ -937,87 +1002,102 @@
         <a href="#locations">Locations</a>
       </nav>
 
-      <a href="#book" class="btn btn-clay-dark nav-cta">Book Consultation →</a>
+      <a href="#book" class="btn btn-primary nav-cta">
+        Book Consultation
+        <iconify-icon icon="solar:arrow-right-linear" width="16" height="16" aria-hidden="true"></iconify-icon>
+      </a>
     </div>
   </header>
 
   <main class="container">
-    <!-- 1. HERO: CLEAN UNOBSTRUCTED PORTRAIT + SPACED FLOATING CREDENTIALS & REVIEW DOCK -->
+    <!-- 1. HERO -->
     <section class="hero-wrap" style="margin-top:0;">
-      <div class="hero-glass">
+      <div class="hero-card">
         <div>
-          <div class="status-pill hero-anim d1">
-            <span class="pulse-dot"></span>
+          <div class="status-pill hero-el">
+            <span class="pulse-dot" aria-hidden="true"></span>
             <span>Medical Reg. No. DEMO-53772 • Bengaluru, Karnataka</span>
           </div>
-          <h1 class="hero-title hero-anim d2">Precision Cancer Care<br /><span>Built Around You.</span></h1>
-          <div class="hero-role hero-anim d2">Dr. Demo • Senior Surgical Oncologist &amp; Robotic Cancer Surgeon</div>
-          <p class="hero-bio hero-anim d3">
+          <h1 class="hero-title split-text">Precision Cancer Care <em>Built Around You.</em></h1>
+          <div class="hero-role hero-el">Dr. Demo • Senior Surgical Oncologist &amp; Robotic Cancer Surgeon</div>
+          <p class="hero-bio hero-el">
             Over 25 years of surgical experience and 10,000+ cancer surgeries performed—pioneering scarless and
             minimal-access robotic techniques as Chairman of Oncology Services at City Care Hospitals and
             Founder of Demo Specialty Clinic, Bengaluru.
           </p>
 
-          <div class="degree-row hero-anim d3">
-            <span class="deg-clay">MBBS</span>
-            <span class="deg-clay">MRCS (Edinburgh, UK)</span>
-            <span class="deg-clay">DNB (Gen Surg)</span>
-            <span class="deg-clay">MNAMS</span>
-            <span class="deg-clay">DNB (Surgical Oncology)</span>
+          <div class="degree-row hero-el">
+            <span class="deg-tag">MBBS</span>
+            <span class="deg-tag">MRCS (Edinburgh, UK)</span>
+            <span class="deg-tag">DNB (Gen Surg)</span>
+            <span class="deg-tag">MNAMS</span>
+            <span class="deg-tag">DNB (Surgical Oncology)</span>
           </div>
 
-          <div class="hero-ctas hero-anim d4">
-            <a href="#book" class="btn btn-clay-dark">Book Consultation →</a>
-            <a href="#prep" class="btn btn-clay-light">Second Opinion Prep</a>
-            <a id="heroWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-clay-wa">WhatsApp</a>
+          <div class="hero-ctas hero-el">
+            <a href="#book" class="btn btn-primary">
+              Book Consultation
+              <iconify-icon icon="solar:calendar-add-bold" width="17" height="17" aria-hidden="true"></iconify-icon>
+            </a>
+            <a href="#prep" class="btn btn-secondary">Second Opinion Prep</a>
+            <a id="heroWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+              <iconify-icon icon="solar:chat-round-dots-bold" width="17" height="17" aria-hidden="true"></iconify-icon>
+              WhatsApp
+            </a>
           </div>
 
-          <div class="hero-mini-stats hero-anim d4">
+          <div class="hero-mini-stats hero-el">
             <div><strong>25+ Yrs</strong><span>Surgical Experience</span></div>
             <div><strong>10,000+</strong><span>Cancer Surgeries</span></div>
             <div><strong>3</strong><span>Pioneered Techniques</span></div>
           </div>
         </div>
 
-        <!-- Cleanly Spaced Portrait Showcase (Zero Overlap on Face or Coat) -->
-        <div class="doctor-showcase hero-anim d3">
-          <!-- Top Floating Glass Badges -->
+        <!-- Portrait Showcase -->
+        <div class="doctor-showcase hero-el">
           <div class="cred-float-row">
-            <div class="cred-chip-glass">
-              <div class="clay-icon-sm">🏆</div>
+            <div class="cred-chip">
+              <div class="chip-icon" aria-hidden="true">
+                <iconify-icon icon="solar:cup-star-bold"></iconify-icon>
+              </div>
               <div>
-                <strong>Robotic Innovation Awards</strong>
+                <strong>Robotic Innovation</strong>
                 <span>2022 RIA-MIND • 2023 RABIT</span>
               </div>
             </div>
-            <div class="cred-chip-glass">
-              <div class="clay-icon-sm">🛡️</div>
+            <div class="cred-chip">
+              <div class="chip-icon" aria-hidden="true">
+                <iconify-icon icon="solar:shield-check-bold"></iconify-icon>
+              </div>
               <div>
-                <strong>25+ Years Trusted Care</strong>
-                <span>Demo Clinic &amp; City Care Hospitals</span>
+                <strong>25+ Years Trusted</strong>
+                <span>Demo Clinic &amp; City Care</span>
               </div>
             </div>
           </div>
 
-          <!-- 100% Unobstructed Arched Portrait -->
-          <div class="portrait-stage">
-            <div class="portrait-halo" aria-hidden="true"></div>
-            <div class="portrait-clay">
-              <img
-                src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=80"
-                alt="Dr. Demo — Senior Surgical Oncologist & Robotic Cancer Surgeon"
-              />
-            </div>
+          <div class="portrait-frame">
+            <img
+              id="heroPortrait"
+              src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=80"
+              alt="Dr. Demo — Senior Surgical Oncologist & Robotic Cancer Surgeon"
+              loading="eager"
+            />
           </div>
 
-          <!-- Smooth Floating Live-Review Glass Dock Below Portrait -->
-          <div class="review-dock-glass" aria-live="polite">
+          <div class="review-dock" aria-live="polite">
             <div class="review-dock-top">
               <div class="rev-head">
                 <div class="rev-avatar" id="cycleAvatar">M</div>
                 <div>
                   <div class="rev-name" id="cycleName">Meera K. • Thyroid Care</div>
-                  <div class="rev-stars">★★★★★</div>
+                  <div class="rev-stars" aria-label="5 out of 5 stars">
+                    <iconify-icon icon="solar:star-bold"></iconify-icon>
+                    <iconify-icon icon="solar:star-bold"></iconify-icon>
+                    <iconify-icon icon="solar:star-bold"></iconify-icon>
+                    <iconify-icon icon="solar:star-bold"></iconify-icon>
+                    <iconify-icon icon="solar:star-bold"></iconify-icon>
+                  </div>
                 </div>
               </div>
               <div class="rev-dots" id="revDots" role="tablist" aria-label="Patient review slides">
@@ -1033,21 +1113,22 @@
       </div>
     </section>
 
-    <!-- 2. CLAYMORPHIC SPECIALTY CARDS -->
-    <section id="specialties" class="reveal">
-      <div class="kicker">Clinical Specialties</div>
+    <!-- 2. SPECIALTIES -->
+    <section id="specialties">
+      <div class="kicker">
+        <iconify-icon icon="solar:medical-kit-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+        Clinical Specialties
+      </div>
       <div class="sec-head">
-        <div>
-          <h2>Organ-Preserving Robotic &amp; Minimal-Access Oncology</h2>
-          <p>Tap any specialty card to jump directly to booking with that concern pre-selected.</p>
-        </div>
+        <h2 class="split-text">Organ-Preserving Robotic &amp; Minimal-Access Oncology</h2>
+        <p class="anim-up">Tap any specialty card to jump directly to booking with that concern pre-selected.</p>
       </div>
 
-      <div class="organ-grid">
-        <a href="#book" class="organ-clay" data-spec="Head, Neck & Thyroid Cancer">
+      <div class="organ-grid stagger-group">
+        <a href="#book" class="organ-card stagger-item" data-spec="Head, Neck & Thyroid Cancer">
           <div class="organ-top">
-            <div class="organ-icon-clay">🦋</div>
-            <span class="arrow-pill">↗</span>
+            <div class="organ-icon" aria-hidden="true"><iconify-icon icon="solar:health-bold-duotone"></iconify-icon></div>
+            <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
           </div>
           <div>
             <h3>Thyroid &amp; Head-Neck</h3>
@@ -1055,10 +1136,10 @@
           </div>
         </a>
 
-        <a href="#book" class="organ-clay" data-spec="Breast Cancer">
+        <a href="#book" class="organ-card stagger-item" data-spec="Breast Cancer">
           <div class="organ-top">
-            <div class="organ-icon-clay">🎗️</div>
-            <span class="arrow-pill">↗</span>
+            <div class="organ-icon" aria-hidden="true"><iconify-icon icon="solar:heart-pulse-bold-duotone"></iconify-icon></div>
+            <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
           </div>
           <div>
             <h3>Breast Oncology</h3>
@@ -1066,10 +1147,10 @@
           </div>
         </a>
 
-        <a href="#book" class="organ-clay" data-spec="GI (Colorectal / Stomach / Esophageal) Cancer">
+        <a href="#book" class="organ-card stagger-item" data-spec="GI (Colorectal / Stomach / Esophageal) Cancer">
           <div class="organ-top">
-            <div class="organ-icon-clay">🩺</div>
-            <span class="arrow-pill">↗</span>
+            <div class="organ-icon" aria-hidden="true"><iconify-icon icon="solar:stethoscope-bold-duotone"></iconify-icon></div>
+            <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
           </div>
           <div>
             <h3>GI &amp; Colorectal</h3>
@@ -1077,10 +1158,10 @@
           </div>
         </a>
 
-        <a href="#book" class="organ-clay" data-spec="Lung, Liver or Pancreatic Cancer">
+        <a href="#book" class="organ-card stagger-item" data-spec="Lung, Liver or Pancreatic Cancer">
           <div class="organ-top">
-            <div class="organ-icon-clay">🫁</div>
-            <span class="arrow-pill">↗</span>
+            <div class="organ-icon" aria-hidden="true"><iconify-icon icon="solar:pulse-2-bold-duotone"></iconify-icon></div>
+            <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
           </div>
           <div>
             <h3>Lung, Liver &amp; Pancreas</h3>
@@ -1088,10 +1169,10 @@
           </div>
         </a>
 
-        <a href="#book" class="organ-clay" data-spec="Urological / Gynecological Cancer">
+        <a href="#book" class="organ-card stagger-item" data-spec="Urological / Gynecological Cancer">
           <div class="organ-top">
-            <div class="organ-icon-clay">🛡️</div>
-            <span class="arrow-pill">↗</span>
+            <div class="organ-icon" aria-hidden="true"><iconify-icon icon="solar:shield-plus-bold-duotone"></iconify-icon></div>
+            <span class="arrow-pill" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></span>
           </div>
           <div>
             <h3>Uro &amp; Gynae Oncology</h3>
@@ -1101,43 +1182,44 @@
       </div>
     </section>
 
-    <!-- 3. AUTHORITY NUMBERS STRIP -->
-    <section id="numbers" class="authority-band reveal" aria-label="Surgical milestones">
-      <div class="authority-grid">
-        <div class="stat-glass">
-          <div class="stat-num"><span class="count-up" data-target="25" data-suffix="+">0</span></div>
+    <!-- 3. AUTHORITY NUMBERS -->
+    <section id="numbers" class="authority-band" aria-label="Surgical milestones">
+      <div class="authority-grid stagger-group">
+        <div class="stat-card stagger-item">
+          <div class="stat-num"><span class="count-up" data-target="25" data-suffix="+">25+</span></div>
           <div class="stat-title">Years Surgical Experience</div>
           <div class="stat-sub">Senior surgical oncologist in Bengaluru</div>
         </div>
-        <div class="stat-glass">
-          <div class="stat-num"><span class="count-up" data-target="10000" data-comma="true" data-suffix="+">0</span></div>
+        <div class="stat-card stagger-item">
+          <div class="stat-num"><span class="count-up" data-target="10000" data-comma="true" data-suffix="+">10,000+</span></div>
           <div class="stat-title">Cancer Surgeries Completed</div>
           <div class="stat-sub">Robotic, laparoscopic &amp; organ-preserving</div>
         </div>
-        <div class="stat-glass">
-          <div class="stat-num"><span class="count-up" data-target="25" data-suffix="+">0</span></div>
+        <div class="stat-card stagger-item">
+          <div class="stat-num"><span class="count-up" data-target="25" data-suffix="+">25+</span></div>
           <div class="stat-title">Peer-Reviewed Publications</div>
           <div class="stat-sub">Section Editor, Surgical Oncology Textbook</div>
         </div>
-        <div class="stat-glass">
-          <div class="stat-num"><span class="count-up" data-target="2018" data-suffix="">0</span></div>
+        <div class="stat-card stagger-item">
+          <div class="stat-num"><span class="count-up" data-target="2018" data-suffix="">2018</span></div>
           <div class="stat-title">Weekly Tumor Board Since</div>
           <div class="stat-sub">Multidisciplinary case reviews</div>
         </div>
       </div>
     </section>
 
-    <!-- 4. PIONEERED SURGICAL INNOVATIONS -->
-    <section id="innovations" class="reveal">
-      <div class="kicker">Pioneered by Dr. Demo</div>
+    <!-- 4. PIONEERED INNOVATIONS -->
+    <section id="innovations">
+      <div class="kicker">
+        <iconify-icon icon="solar:cpu-bolt-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+        Pioneered by Dr. Demo
+      </div>
       <div class="sec-head">
-        <div>
-          <h2>Robotic &amp; Minimal-Access Innovations</h2>
-          <p>Explore how Dr. Demo's pioneered techniques compare against traditional open approaches.</p>
-        </div>
+        <h2 class="split-text">Robotic &amp; Minimal-Access Innovations</h2>
+        <p class="anim-up">Compare Dr. Demo's pioneered techniques directly against traditional open surgical approaches.</p>
       </div>
 
-      <div class="innov-glass">
+      <div class="innov-shell anim-up">
         <div class="innov-tabs" role="tablist">
           <button class="innov-tab active" type="button" data-tech="rabit">
             <strong>RABIT</strong>
@@ -1156,35 +1238,44 @@
       </div>
     </section>
 
-    <!-- 5. PATIENT STORIES MARQUEE -->
-    <section id="stories" class="reveal">
-      <div class="kicker">Patient &amp; Family Gratitude</div>
+    <!-- 5. PATIENT STORIES -->
+    <section id="stories">
+      <div class="kicker">
+        <iconify-icon icon="solar:chat-line-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+        Patient &amp; Family Gratitude
+      </div>
       <div class="sec-head">
-        <div>
-          <h2>Stories of Recovery &amp; Reassurance</h2>
-          <p>Demo patient feedback layout (replace with verified Google / Practo reviews before publishing).</p>
-        </div>
+        <h2 class="split-text">Stories of Recovery &amp; Reassurance</h2>
+        <p class="anim-up">Demo patient feedback layout (replace with verified Google / Practo reviews before publishing).</p>
       </div>
 
-      <div class="marquee-wrap">
+      <div class="marquee-wrap anim-up">
         <div class="marquee-track" id="marqueeTrack">
-          <article class="story-clay">
-            <div class="stars">★★★★★</div>
+          <article class="story-card">
+            <div class="rev-stars" aria-label="5 out of 5 stars">
+              <iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon>
+            </div>
             <p>“After my thyroid diagnosis I was terrified of a neck scar. Dr. Demo's RABIT robotic procedure left no visible mark on my neck and recovery was smooth.”</p>
             <div class="story-meta"><div class="rev-avatar">M</div><div><strong>Meera K.</strong><span>Thyroid Surgery • Jayanagar</span></div></div>
           </article>
-          <article class="story-clay">
-            <div class="stars">★★★★★</div>
+          <article class="story-card">
+            <div class="rev-stars" aria-label="5 out of 5 stars">
+              <iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon>
+            </div>
             <p>“We visited Demo Specialty Clinic for a second opinion for my father's GI cancer. The tumor board review gave us a clear, step-by-step roadmap.”</p>
             <div class="story-meta"><div class="rev-avatar">R</div><div><strong>Rajesh S.</strong><span>Second Opinion • Bengaluru</span></div></div>
           </article>
-          <article class="story-clay">
-            <div class="stars">★★★★★</div>
+          <article class="story-card">
+            <div class="rev-stars" aria-label="5 out of 5 stars">
+              <iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon>
+            </div>
             <p>“Calm, empathetic, and deeply experienced. Dr. Demo personally walked our family through the biopsy and minimally invasive options.”</p>
             <div class="story-meta"><div class="rev-avatar">A</div><div><strong>Anitha N.</strong><span>Breast Oncology • City Care</span></div></div>
           </article>
-          <article class="story-clay">
-            <div class="stars">★★★★★</div>
+          <article class="story-card">
+            <div class="rev-stars" aria-label="5 out of 5 stars">
+              <iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon><iconify-icon icon="solar:star-bold"></iconify-icon>
+            </div>
             <p>“Having robotic surgery meant far less pain and a much faster return home. Grateful to Dr. Demo and the coordinator team.”</p>
             <div class="story-meta"><div class="rev-avatar">V</div><div><strong>Vikram D.</strong><span>Robotic Onco-Surgery • Bengaluru</span></div></div>
           </article>
@@ -1192,18 +1283,19 @@
       </div>
     </section>
 
-    <!-- 6. LEADERSHIP, CREDENTIALS & AWARDS -->
-    <section id="credentials" class="reveal">
-      <div class="kicker">Executive Medical Profile</div>
+    <!-- 6. LEADERSHIP & AWARDS -->
+    <section id="credentials">
+      <div class="kicker">
+        <iconify-icon icon="solar:diploma-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+        Executive Medical Profile
+      </div>
       <div class="sec-head">
-        <div>
-          <h2>Leadership, Education &amp; Major Honors</h2>
-          <p>Over 25 years of surgical leadership, academic teaching, and cancer foundation service.</p>
-        </div>
+        <h2 class="split-text">Leadership, Education &amp; Major Honors</h2>
+        <p class="anim-up">Over 25 years of surgical leadership, academic teaching, and cancer foundation service.</p>
       </div>
 
-      <div class="two-col">
-        <div class="glass-panel">
+      <div class="two-col stagger-group">
+        <div class="panel stagger-item">
           <h3>Leadership &amp; Clinical Roles</h3>
           <div class="timeline">
             <div class="tl-item">
@@ -1229,15 +1321,15 @@
           </div>
         </div>
 
-        <div class="glass-panel">
+        <div class="panel stagger-item">
           <h3>Awards &amp; Professional Bodies</h3>
           <div class="awards-list">
-            <div class="award-clay"><div class="award-yr">2024</div><div>Endowment Oration Award<span>Surgical oncology leadership honor</span></div></div>
-            <div class="award-clay"><div class="award-yr">2023</div><div>Millennium Gold Medal Award<span>Surgical Society of Bangalore</span></div></div>
-            <div class="award-clay"><div class="award-yr">2023</div><div>Robotic Innovation Award — RABIT<span>International Robotic Surgery Foundation</span></div></div>
-            <div class="award-clay"><div class="award-yr">2022</div><div>Robotic Innovation Award — RIA-MIND<span>International Robotic Surgery Foundation</span></div></div>
-            <div class="award-clay"><div class="award-yr">2018</div><div>Best Surgical Oncologist Recognition<span>National clinical excellence award</span></div></div>
-            <div class="award-clay"><div class="award-yr">2015</div><div>Young Surgeon Video Award<span>National Surgical Oncology Conference</span></div></div>
+            <div class="award-row"><div class="award-yr">2024</div><div>Endowment Oration Award<span>Surgical oncology leadership honor</span></div></div>
+            <div class="award-row"><div class="award-yr">2023</div><div>Millennium Gold Medal Award<span>Surgical Society of Bangalore</span></div></div>
+            <div class="award-row"><div class="award-yr">2023</div><div>Robotic Innovation Award — RABIT<span>International Robotic Surgery Foundation</span></div></div>
+            <div class="award-row"><div class="award-yr">2022</div><div>Robotic Innovation Award — RIA-MIND<span>International Robotic Surgery Foundation</span></div></div>
+            <div class="award-row"><div class="award-yr">2018</div><div>Best Surgical Oncologist Recognition<span>National clinical excellence award</span></div></div>
+            <div class="award-row"><div class="award-yr">2015</div><div>Young Surgeon Video Award<span>National Surgical Oncology Conference</span></div></div>
           </div>
           <p style="font-size:0.82rem;color:var(--slate);margin-top:16px;">
             <strong>Memberships:</strong> Life Member — ASI, IASO, AMASI; Member — Society of Surgical Oncology (SSO). Section Editor (Minimally Invasive Surgery).
@@ -1246,28 +1338,29 @@
       </div>
     </section>
 
-    <!-- 7. SECOND OPINION PREP & WEEKLY TUMOR BOARD -->
-    <section id="prep" class="reveal">
-      <div class="kicker">Consultation Prep Assistant</div>
+    <!-- 7. PREP & TUMOR BOARD -->
+    <section id="prep">
+      <div class="kicker">
+        <iconify-icon icon="solar:document-medicine-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+        Consultation Prep Assistant
+      </div>
       <div class="sec-head">
-        <div>
-          <h2>Arrive Ready for a Clear Decision</h2>
-          <p>Tick the reports you have—your checklist attaches automatically to your WhatsApp appointment summary.</p>
-        </div>
+        <h2 class="split-text">Arrive Ready for a Clear Decision</h2>
+        <p class="anim-up">Tick the reports you have—your checklist attaches automatically to your WhatsApp appointment summary.</p>
       </div>
 
-      <div class="prep-grid">
-        <div class="glass-panel">
+      <div class="prep-grid stagger-group">
+        <div class="panel stagger-item">
           <h3>Interactive Reports Checklist</h3>
           <div class="report-checks" id="reportChecklist">
-            <label class="report-clay"><input type="checkbox" value="Biopsy / Histopathology (HPE) Report" checked /> Biopsy / Histopathology (HPE) &amp; IHC Reports</label>
-            <label class="report-clay"><input type="checkbox" value="CT / MRI / PET-CT Scans & Films" checked /> CT / MRI / PET-CT Scans (Reports + Films/CD)</label>
-            <label class="report-clay"><input type="checkbox" value="Recent Blood & Organ Function Tests" /> Recent Blood Work (CBC, LFT, RFT, Thyroid/Markers)</label>
-            <label class="report-clay"><input type="checkbox" value="Prior Surgery / Chemo / Radiation Notes" /> Prior Surgery, Chemo, or Radiation Summaries</label>
+            <label class="report-item"><input type="checkbox" value="Biopsy / Histopathology (HPE) Report" checked /> Biopsy / Histopathology (HPE) &amp; IHC Reports</label>
+            <label class="report-item"><input type="checkbox" value="CT / MRI / PET-CT Scans & Films" checked /> CT / MRI / PET-CT Scans (Reports + Films/CD)</label>
+            <label class="report-item"><input type="checkbox" value="Recent Blood & Organ Function Tests" /> Recent Blood Work (CBC, LFT, RFT, Thyroid/Markers)</label>
+            <label class="report-item"><input type="checkbox" value="Prior Surgery / Chemo / Radiation Notes" /> Prior Surgery, Chemo, or Radiation Summaries</label>
           </div>
         </div>
 
-        <div class="tumor-dark-glass">
+        <div class="tumor-card stagger-item">
           <div>
             <div class="kicker" style="color:var(--silver);">Weekly Multidisciplinary Tumor Board</div>
             <h3>Collective Oncology Expertise Since 2018</h3>
@@ -1276,23 +1369,27 @@
               radiologists, and pathologists so complex cases receive balanced, evidence-backed plans.
             </p>
           </div>
-          <a href="#book" class="btn btn-clay-light" style="align-self:flex-start;" onclick="document.getElementById('visitType').value='Second Opinion'">Request Second Opinion →</a>
+          <a href="#book" class="btn btn-secondary" style="align-self:flex-start;" onclick="document.getElementById('visitType').value='Second Opinion'">
+            Request Second Opinion
+            <iconify-icon icon="solar:arrow-right-linear" width="16" height="16" aria-hidden="true"></iconify-icon>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 8. CONSULTATION LOCATIONS ROUTER -->
-    <section id="locations" class="reveal">
-      <div class="kicker">Bengaluru Consultation Centers</div>
+    <!-- 8. LOCATIONS -->
+    <section id="locations">
+      <div class="kicker">
+        <iconify-icon icon="solar:map-point-linear" width="15" height="15" aria-hidden="true"></iconify-icon>
+        Bengaluru Consultation Centers
+      </div>
       <div class="sec-head">
-        <div>
-          <h2>Locations, Timings &amp; Fees</h2>
-          <p>Pick your preferred location to route your booking, map, and coordinator phone automatically.</p>
-        </div>
+        <h2 class="split-text">Locations, Timings &amp; Fees</h2>
+        <p class="anim-up">Pick your preferred location to route your booking, map, and coordinator phone automatically.</p>
       </div>
 
-      <div class="loc-grid">
-        <article class="loc-clay selected" data-loc="clinic">
+      <div class="loc-grid stagger-group">
+        <article class="loc-card stagger-item selected" data-loc="clinic">
           <div>
             <span class="loc-badge">Primary Clinic • Jayanagar</span>
             <h3>Demo Specialty Clinic, Jayanagar</h3>
@@ -1303,13 +1400,13 @@
             </div>
           </div>
           <div class="loc-actions">
-            <button type="button" class="btn btn-clay-dark" style="padding:9px 15px;font-size:0.8rem;" onclick="selectLocation('clinic', true)">Book Here</button>
-            <a href="tel:+919800000001" class="btn btn-glass" style="padding:9px 14px;font-size:0.8rem;">Call</a>
-            <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Jayanagar+8th+Block+Bengaluru" class="btn btn-glass" style="padding:9px 14px;font-size:0.8rem;">Map</a>
+            <button type="button" class="btn btn-primary" style="padding:9px 15px;font-size:0.8rem;" onclick="selectLocation('clinic', true)">Book Here</button>
+            <a href="tel:+919800000001" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Call</a>
+            <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Jayanagar+8th+Block+Bengaluru" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Map</a>
           </div>
         </article>
 
-        <article class="loc-clay" data-loc="hosp-e">
+        <article class="loc-card stagger-item" data-loc="hosp-e">
           <div>
             <span class="loc-badge">Hospital OPD • Outer Ring Road</span>
             <h3>City Care Hospital, Mahadevapura</h3>
@@ -1320,13 +1417,13 @@
             </div>
           </div>
           <div class="loc-actions">
-            <button type="button" class="btn btn-clay-dark" style="padding:9px 15px;font-size:0.8rem;" onclick="selectLocation('hosp-e', true)">Book Here</button>
-            <a href="tel:+919800000002" class="btn btn-glass" style="padding:9px 14px;font-size:0.8rem;">Call</a>
-            <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Mahadevapura+Outer+Ring+Road+Bengaluru" class="btn btn-glass" style="padding:9px 14px;font-size:0.8rem;">Map</a>
+            <button type="button" class="btn btn-primary" style="padding:9px 15px;font-size:0.8rem;" onclick="selectLocation('hosp-e', true)">Book Here</button>
+            <a href="tel:+919800000002" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Call</a>
+            <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Mahadevapura+Outer+Ring+Road+Bengaluru" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Map</a>
           </div>
         </article>
 
-        <article class="loc-clay" data-loc="hosp-s">
+        <article class="loc-card stagger-item" data-loc="hosp-s">
           <div>
             <span class="loc-badge">Hospital OPD • Electronic City</span>
             <h3>City Care Hospital, Electronic City</h3>
@@ -1337,16 +1434,16 @@
             </div>
           </div>
           <div class="loc-actions">
-            <button type="button" class="btn btn-clay-dark" style="padding:9px 15px;font-size:0.8rem;" onclick="selectLocation('hosp-s', true)">Book Here</button>
-            <a href="tel:+919800000001" class="btn btn-glass" style="padding:9px 14px;font-size:0.8rem;">Call</a>
-            <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Electronic+City+Bengaluru" class="btn btn-glass" style="padding:9px 14px;font-size:0.8rem;">Map</a>
+            <button type="button" class="btn btn-primary" style="padding:9px 15px;font-size:0.8rem;" onclick="selectLocation('hosp-s', true)">Book Here</button>
+            <a href="tel:+919800000001" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Call</a>
+            <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Electronic+City+Bengaluru" class="btn btn-secondary" style="padding:9px 14px;font-size:0.8rem;">Map</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 9. SMART APPOINTMENT & WHATSAPP TRIAGE -->
-    <section id="book" class="reveal">
+    <!-- 9. BOOKING -->
+    <section id="book" class="anim-up">
       <div class="booking-shell">
         <div>
           <div class="kicker" style="color:var(--silver);">Direct Coordinator Triage</div>
@@ -1355,8 +1452,8 @@
             Routes directly to the selected center's phone number with your chosen specialty and report checklist attached.
           </p>
 
-          <div id="activeLocSummary" style="margin-top:16px;padding:14px 16px;border-radius:18px;background:rgba(240,245,247,0.10);backdrop-filter:blur(12px);border:1px solid var(--glass-border-dark);font-size:0.83rem;">
-            <strong style="color:var(--ice);display:block;">Selected: Demo Specialty Clinic, Jayanagar</strong>
+          <div id="activeLocSummary" style="margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,0.06);border:1px solid var(--line-light);font-size:0.83rem;">
+            <strong style="color:#fff;display:block;">Selected: Demo Specialty Clinic, Jayanagar</strong>
             <span style="color:var(--silver);">Mon–Fri 4:30–6:30 PM • Sat 3:00–5:00 PM • Fee ~₹1,500–₹2,000 • +91 98000 00001</span>
           </div>
 
@@ -1370,8 +1467,8 @@
           </iframe>
         </div>
 
-        <div class="form-glass">
-          <h3 style="font-size:1.3rem;font-weight:700;letter-spacing:-0.02em;color:var(--obsidian);">Patient Intake Form</h3>
+        <div class="form-card">
+          <h3 style="font-family:var(--font-serif);font-size:1.55rem;font-weight:400;color:var(--obsidian);">Patient Intake Form</h3>
           <form id="consultForm" class="form-grid" novalidate>
             <input class="hp" type="text" id="hpField" tabindex="-1" autocomplete="off" />
 
@@ -1429,9 +1526,12 @@
             </div>
 
             <div class="full" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
-              <button type="submit" class="btn btn-clay-dark">Generate Summary</button>
-              <button type="button" id="sendWaBtn" class="btn btn-clay-wa">Send via WhatsApp</button>
-              <button type="button" id="icsBtn" class="btn btn-clay-light" style="display:none;">📥 Add to Calendar (.ics)</button>
+              <button type="submit" class="btn btn-primary">Generate Summary</button>
+              <button type="button" id="sendWaBtn" class="btn btn-wa">Send via WhatsApp</button>
+              <button type="button" id="icsBtn" class="btn btn-secondary" style="display:none;">
+                <iconify-icon icon="solar:calendar-mark-bold" width="16" height="16" aria-hidden="true"></iconify-icon>
+                Add to Calendar (.ics)
+              </button>
             </div>
           </form>
           <div id="formToast" class="toast" role="status" aria-live="polite"></div>
@@ -1472,10 +1572,16 @@
     </div>
   </footer>
 
-  <!-- Floating Glass Dock -->
+  <!-- Floating Contact Dock -->
   <div class="fab-dock" aria-label="Quick contact">
-    <a id="fabCall" href="tel:+919800000001" class="btn btn-clay-dark" style="padding:10px 16px;">📞 Call</a>
-    <a id="fabWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-clay-wa" style="padding:10px 16px;">💬 WhatsApp</a>
+    <a id="fabCall" href="tel:+919800000001" class="btn btn-primary" style="padding:10px 16px;">
+      <iconify-icon icon="solar:phone-calling-bold" width="16" height="16" aria-hidden="true"></iconify-icon>
+      Call
+    </a>
+    <a id="fabWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa" style="padding:10px 16px;">
+      <iconify-icon icon="solar:chat-round-dots-bold" width="16" height="16" aria-hidden="true"></iconify-icon>
+      WhatsApp
+    </a>
   </div>
 
   <script>
@@ -1511,7 +1617,8 @@
 
     const INNOVATIONS = {
       rabit: {
-        badge: "🏆 Robotic Innovation Award (2023)",
+        badgeIcon: "solar:cup-star-bold",
+        badge: "Robotic Innovation Award (2023)",
         title: "RABIT — Robotic-Assisted Breast-Axillo Insufflation Thyroidectomy",
         desc: "A scarless-neck robotic approach for eligible thyroid nodules and selected thyroid cancers—eliminating a visible front-of-neck incision while protecting voice nerves.",
         traditional: "Requires a 5–7 cm visible horizontal incision across the front of the neck.",
@@ -1519,7 +1626,8 @@
         recovery: "Preserves voice & cosmesis with faster return to routine life.",
       },
       riamind: {
-        badge: "🏆 Robotic Innovation Award (2022)",
+        badgeIcon: "solar:cup-star-bold",
+        badge: "Robotic Innovation Award (2022)",
         title: "RIA-MIND — Robotic Infraclavicular Approach for Minimally Invasive Neck Dissection",
         desc: "Designed to achieve thorough oncological lymph node clearance in head and neck cancers through an inconspicuous infraclavicular access route.",
         traditional: "Long open neck incision extending from behind the ear to the collarbone.",
@@ -1527,7 +1635,8 @@
         recovery: "Less tissue trauma and smoother post-operative healing.",
       },
       lveil: {
-        badge: "🔬 Minimal-Access Surgical Oncology Innovation",
+        badgeIcon: "solar:cpu-bolt-bold",
+        badge: "Minimal-Access Surgical Oncology Innovation",
         title: "L-VEIL — Lateral Video Endoscopic Inguinal Lymphadenectomy",
         desc: "A lateral video-endoscopic technique for inguinal lymph node dissection engineered to dramatically reduce skin and wound complications.",
         traditional: "Open groin dissection associated with higher wound-healing complications and prolonged stay.",
@@ -1536,7 +1645,6 @@
       },
     };
 
-    /* Smooth Live Review Dock (Below Portrait, Zero Overlap) */
     const HERO_REVIEWS = [
       { init: "M", name: "Meera K. • Thyroid Care", quote: "“Scarless RABIT thyroid surgery gave me back my confidence with zero neck scar.”" },
       { init: "R", name: "Rajesh S. • Second Opinion", quote: "“Dr. Demo explained every scan calmly and gave our family complete clarity.”" },
@@ -1555,13 +1663,13 @@
         document.getElementById("cycleName").textContent = HERO_REVIEWS[idx].name;
         qEl.textContent = HERO_REVIEWS[idx].quote;
         qEl.classList.remove("switching");
-      }, 280);
+      }, 220);
     }
 
     document.querySelectorAll(".rev-dot").forEach((dot) => {
       dot.addEventListener("click", () => showReview(Number(dot.getAttribute("data-idx"))));
     });
-    setInterval(() => showReview((revIdx + 1) % HERO_REVIEWS.length), 4800);
+    const reviewTimer = setInterval(() => showReview((revIdx + 1) % HERO_REVIEWS.length), 5000);
 
     const marqueeTrack = document.getElementById("marqueeTrack");
     marqueeTrack.innerHTML += marqueeTrack.innerHTML;
@@ -1573,35 +1681,62 @@
       return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
     }
 
-    function renderInnovation(key) {
+    function renderInnovation(key, animate = false) {
       const item = INNOVATIONS[key];
-      document.getElementById("innovStage").innerHTML = `
-        <div>
-          <div class="award-pill">${item.badge}</div>
-          <h3>${item.title}</h3>
-          <p>${item.desc}</p>
-          <a href="#book" class="btn btn-clay-dark" onclick="document.getElementById('visitType').value='Robotic Surgery Enquiry'">Ask About ${key.toUpperCase()} Eligibility →</a>
-        </div>
-        <div class="compare-glass">
-          <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--silver);font-weight:700;">Approach Comparison</div>
-          <div class="compare-row">
-            <strong>Traditional Open Surgery</strong>
-            ${item.traditional}
+      const stage = document.getElementById("innovStage");
+      const updateDOM = () => {
+        stage.innerHTML = `
+          <div>
+            <div class="award-pill">
+              <iconify-icon icon="${item.badgeIcon}" width="15" height="15" aria-hidden="true"></iconify-icon>
+              <span>${item.badge}</span>
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+            <a href="#book" class="btn btn-primary" onclick="document.getElementById('visitType').value='Robotic Surgery Enquiry'">
+              Ask About ${key.toUpperCase()} Eligibility
+              <iconify-icon icon="solar:arrow-right-linear" width="16" height="16" aria-hidden="true"></iconify-icon>
+            </a>
           </div>
-          <div class="compare-row" style="background:rgba(115,148,172,0.28);border-color:rgba(184,208,222,0.45);">
-            <strong>Dr. Demo's ${key.toUpperCase()} Approach</strong>
-            ${item.pioneered}
+          <div class="compare-box">
+            <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--silver);font-weight:700;">Approach Comparison</div>
+            <div class="compare-row">
+              <strong>Traditional Open Surgery</strong>
+              ${item.traditional}
+            </div>
+            <div class="compare-row highlight">
+              <strong>Dr. Demo's ${key.toUpperCase()} Approach</strong>
+              ${item.pioneered}
+            </div>
+            <div style="font-size:0.78rem;color:var(--silver);display:flex;align-items:center;gap:6px;">
+              <iconify-icon icon="solar:check-circle-bold" width="15" height="15" aria-hidden="true"></iconify-icon>
+              <span>Patient Advantage: ${item.recovery}</span>
+            </div>
           </div>
-          <div style="font-size:0.78rem;color:var(--silver);">✦ Patient Advantage: ${item.recovery}</div>
-        </div>
-      `;
+        `;
+      };
+
+      if (animate && window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.to(stage, {
+          opacity: 0,
+          y: 10,
+          duration: 0.16,
+          ease: "power2.in",
+          onComplete: () => {
+            updateDOM();
+            gsap.fromTo(stage, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" });
+          },
+        });
+      } else {
+        updateDOM();
+      }
     }
 
     document.querySelectorAll(".innov-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         document.querySelectorAll(".innov-tab").forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
-        renderInnovation(tab.getAttribute("data-tech"));
+        renderInnovation(tab.getAttribute("data-tech"), true);
       });
     });
 
@@ -1609,11 +1744,11 @@
       activeLocKey = key;
       const loc = LOCATIONS[key];
       document.getElementById("locSelect").value = key;
-      document.querySelectorAll(".loc-clay").forEach((c) => {
+      document.querySelectorAll(".loc-card").forEach((c) => {
         c.classList.toggle("selected", c.getAttribute("data-loc") === key);
       });
       document.getElementById("activeLocSummary").innerHTML = `
-        <strong style="color:var(--ice);display:block;">Selected: ${loc.name}</strong>
+        <strong style="color:#fff;display:block;">Selected: ${loc.name}</strong>
         <span style="color:var(--silver);">${loc.summary}</span>
       `;
       document.getElementById("locMap").src = `https://www.google.com/maps?q=${loc.mapQuery}&output=embed`;
@@ -1622,11 +1757,16 @@
       document.getElementById("fabWa").href = buildWa(loc.waDigits, quickMsg);
       document.getElementById("heroWa").href = buildWa(loc.waDigits, quickMsg);
 
-      if (scrollToBook) document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+      if (scrollToBook) {
+        if (window.__lenis) {
+          window.__lenis.scrollTo("#book", { offset: -80 });
+        } else {
+          document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+        }
+      }
     }
 
     document.getElementById("locSelect").addEventListener("change", (e) => selectLocation(e.target.value, false));
-
     document.querySelectorAll("[data-spec]").forEach((el) => {
       el.addEventListener("click", () => {
         document.getElementById("specialtySelect").value = el.getAttribute("data-spec");
@@ -1719,45 +1859,183 @@
       URL.revokeObjectURL(url);
     });
 
-    window.addEventListener("scroll", () => {
-      document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 20);
-    });
+    /* Accessible word-splitter: preserves unsplit screen-reader label */
+    function splitHeadingWords(el) {
+      if (el.dataset.split) return [];
+      el.dataset.split = "1";
+      const plain = el.textContent.trim();
+      el.setAttribute("aria-label", plain);
+      const innerNodes = Array.from(el.childNodes);
+      el.innerHTML = "";
+      const targets = [];
 
-    let counted = false;
-    function runCountUp() {
-      if (counted) return;
-      counted = true;
-      document.querySelectorAll(".count-up").forEach((el) => {
-        const target = parseInt(el.getAttribute("data-target"), 10);
-        const suffix = el.getAttribute("data-suffix") || "";
-        const useComma = el.getAttribute("data-comma") === "true";
-        const duration = 1250;
-        const start = performance.now();
-
-        function step(now) {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const val = Math.round(target * eased);
-          el.textContent = `${useComma ? val.toLocaleString("en-IN") : val}${suffix}`;
-          if (progress < 1) requestAnimationFrame(step);
+      innerNodes.forEach((node) => {
+        if (node.nodeType === 3) {
+          node.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              el.appendChild(document.createTextNode(part));
+            } else {
+              const mask = document.createElement("span");
+              mask.className = "word-mask";
+              mask.setAttribute("aria-hidden", "true");
+              const inner = document.createElement("span");
+              inner.className = "word-inner";
+              inner.textContent = part;
+              mask.appendChild(inner);
+              el.appendChild(mask);
+              targets.push(inner);
+            }
+          });
+        } else if (node.nodeType === 1) {
+          const clone = node.cloneNode(false);
+          clone.setAttribute("aria-hidden", "true");
+          node.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              clone.appendChild(document.createTextNode(part));
+            } else {
+              const mask = document.createElement("span");
+              mask.className = "word-mask";
+              const inner = document.createElement("span");
+              inner.className = "word-inner";
+              inner.textContent = part;
+              mask.appendChild(inner);
+              clone.appendChild(mask);
+              targets.push(inner);
+            }
+          });
+          el.appendChild(clone);
         }
-        requestAnimationFrame(step);
+      });
+      return targets;
+    }
+
+    /* Initialize Lenis + GSAP ScrollTrigger choreography */
+    function initMotion() {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.addEventListener("scroll", () => {
+        document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 24);
+      }, { passive: true });
+
+      if (reduced || !window.gsap || !window.ScrollTrigger || !window.Lenis) {
+        return;
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const lenis = new Lenis({
+        duration: 1.05,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+      window.__lenis = lenis;
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+
+      // Anchor links via Lenis
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", (e) => {
+          const id = anchor.getAttribute("href");
+          if (id && id.length > 1 && document.querySelector(id)) {
+            e.preventDefault();
+            lenis.scrollTo(id, { offset: -76 });
+          }
+        });
+      });
+
+      // Scroll progress bar
+      gsap.to("#scrollProgress", {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.15 },
+      });
+
+      // Hero choreographed entrance
+      const heroTitle = document.querySelector(".hero-title");
+      const heroWords = splitHeadingWords(heroTitle);
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(heroWords, { yPercent: 105, opacity: 0, duration: 0.72, stagger: 0.045 }, 0.05)
+        .from(".hero-el", { y: 20, opacity: 0, duration: 0.65, stagger: 0.06 }, 0.18);
+
+      // Subtle hero portrait parallax on scroll
+      gsap.to("#heroPortrait", {
+        yPercent: -8,
+        ease: "none",
+        scrollTrigger: { trigger: ".hero-card", start: "top top", end: "bottom top", scrub: true },
+      });
+
+      // Section headings word-by-word reveal
+      document.querySelectorAll("section .sec-head .split-text").forEach((heading) => {
+        const words = splitHeadingWords(heading);
+        gsap.from(words, {
+          yPercent: 100,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.035,
+          ease: "power3.out",
+          scrollTrigger: { trigger: heading, start: "top 86%", once: true },
+        });
+      });
+
+      // Standalone fade-up blocks
+      document.querySelectorAll(".anim-up").forEach((el) => {
+        gsap.from(el, {
+          y: 22,
+          opacity: 0,
+          duration: 0.65,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        });
+      });
+
+      // Staggered card groups (capped under ~700ms total)
+      document.querySelectorAll(".stagger-group").forEach((group) => {
+        const items = group.querySelectorAll(".stagger-item");
+        gsap.from(items, {
+          y: 24,
+          opacity: 0,
+          duration: 0.62,
+          stagger: 0.06,
+          ease: "power3.out",
+          scrollTrigger: { trigger: group, start: "top 85%", once: true },
+        });
+      });
+
+      // Authority numbers count-up
+      ScrollTrigger.create({
+        trigger: "#numbers",
+        start: "top 84%",
+        once: true,
+        onEnter: () => {
+          document.querySelectorAll(".count-up").forEach((el) => {
+            const target = parseInt(el.getAttribute("data-target"), 10);
+            const suffix = el.getAttribute("data-suffix") || "";
+            const useComma = el.getAttribute("data-comma") === "true";
+            const obj = { val: 0 };
+            gsap.to(obj, {
+              val: target,
+              duration: 1.25,
+              ease: "power2.out",
+              onUpdate: () => {
+                const rounded = Math.round(obj.val);
+                el.textContent = `${useComma ? rounded.toLocaleString("en-IN") : rounded}${suffix}`;
+              },
+            });
+          });
+        },
+      });
+
+      window.addEventListener("beforeunload", () => {
+        clearInterval(reviewTimer);
+        lenis.destroy();
       });
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          if (entry.target.id === "numbers") runCountUp();
-        }
-      });
-    }, { threshold: 0.14 });
-
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-    renderInnovation("rabit");
+    renderInnovation("rabit", false);
     selectLocation("clinic", false);
+    window.addEventListener("load", initMotion);
   </script>
 </body>
 </html>
